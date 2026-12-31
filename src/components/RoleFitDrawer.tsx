@@ -95,8 +95,8 @@ export function RoleFitDrawer({ open, onClose }: { open: boolean; onClose: () =>
           <p className="field">Mode / {activeMode}</p>
           <p className="mt-3 text-sm leading-relaxed text-dim">
             {proxyConfigured
-              ? "A small proxy of mine writes the brief from a fixed set of facts held on the server. What it returns is checked before it is shown, and anything that fails the check falls back to the brief I wrote by hand."
-              : "This runs entirely in your browser. Each preset returns a brief I wrote by hand, and a pasted job description is compared against my skills and the work behind them by plain word matching. The text you paste never leaves the page."}
+              ? "A small proxy of mine writes the brief from a fixed set of facts held on the server. What it returns is checked before it is shown, and anything that fails the check falls back to a prepared brief."
+              : "This runs entirely in your browser. Each preset returns a prepared brief, and a pasted job description is compared against my skills and the work behind them by plain word matching. The text you paste never leaves the page."}
           </p>
           <p className="mt-2 text-sm leading-relaxed text-dim">
             There is no fit score or percentage. Every match is shown with the work it rests on.

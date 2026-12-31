@@ -383,3 +383,100 @@ export function ClosingSheet() {
     </figure>
   );
 }
+
+const ROUTING_LABEL =
+  "Drawing: an employee report goes to a site and category step, which sends it to the site responders, or to a fallback team where that site has no responder for the category. A report that passes its deadline goes to an escalation team.";
+
+function WideRouting() {
+  return (
+    <svg {...svgProps} viewBox="0 0 480 290" className="hidden w-full sm:block" aria-label={ROUTING_LABEL}>
+      <rect x="8" y="12" width="160" height="58" pathLength={1} className="ink" />
+      <rect x="8" y="108" width="160" height="58" pathLength={1} className="ink" />
+      <rect x="8" y="204" width="160" height="58" pathLength={1} className="ink" />
+      <rect x="260" y="108" width="212" height="58" pathLength={1} className="ink" />
+      <rect x="260" y="204" width="212" height="58" pathLength={1} className="ink" />
+
+      <line x1="88" y1="70" x2="88" y2="108" pathLength={1} className="ink" />
+      <line x1="88" y1="166" x2="88" y2="204" pathLength={1} className="ink" />
+      <line x1="168" y1="137" x2="260" y2="137" pathLength={1} className="ink" />
+      <line x1="168" y1="233" x2="260" y2="233" pathLength={1} className="ink" />
+
+      <g fill="currentColor" stroke="none" className="font-mono" fontSize="14">
+        <text x="88" y="47" textAnchor="middle">
+          Employee report
+        </text>
+        <text x="88" y="143" textAnchor="middle">
+          Site + category
+        </text>
+        <text x="88" y="239" textAnchor="middle">
+          Site responders
+        </text>
+        <text x="366" y="132" textAnchor="middle">
+          Fallback team
+        </text>
+        <text x="366" y="152" textAnchor="middle" fontSize="12" opacity="0.8">
+          no responder at the site
+        </text>
+        <text x="366" y="228" textAnchor="middle">
+          Escalation team
+        </text>
+        <text x="366" y="248" textAnchor="middle" fontSize="12" opacity="0.8">
+          deadline passed
+        </text>
+      </g>
+    </svg>
+  );
+}
+
+function TallRouting() {
+  return (
+    <svg {...svgProps} viewBox="0 0 300 440" className="w-full sm:hidden" aria-label={ROUTING_LABEL}>
+      <rect x="44" y="8" width="212" height="52" pathLength={1} className="ink" />
+      <rect x="44" y="90" width="212" height="52" pathLength={1} className="ink" />
+      <rect x="44" y="172" width="212" height="52" pathLength={1} className="ink" />
+      <rect x="44" y="264" width="212" height="62" pathLength={1} className="ink" />
+      <rect x="44" y="358" width="212" height="62" pathLength={1} className="ink" />
+
+      <line x1="150" y1="60" x2="150" y2="90" pathLength={1} className="ink" />
+      <line x1="150" y1="142" x2="150" y2="172" pathLength={1} className="ink" />
+      <polyline points="256,116 280,116 280,295 256,295" pathLength={1} className="ink" />
+      <polyline points="44,198 20,198 20,389 44,389" pathLength={1} className="ink" />
+
+      <g fill="currentColor" stroke="none" className="font-mono" fontSize="13">
+        <text x="150" y="40" textAnchor="middle">
+          Employee report
+        </text>
+        <text x="150" y="122" textAnchor="middle">
+          Site + category
+        </text>
+        <text x="150" y="204" textAnchor="middle">
+          Site responders
+        </text>
+        <text x="150" y="289" textAnchor="middle">
+          Fallback team
+        </text>
+        <text x="150" y="309" textAnchor="middle" fontSize="12" opacity="0.8">
+          no responder at the site
+        </text>
+        <text x="150" y="383" textAnchor="middle">
+          Escalation team
+        </text>
+        <text x="150" y="403" textAnchor="middle" fontSize="12" opacity="0.8">
+          deadline passed
+        </text>
+      </g>
+    </svg>
+  );
+}
+
+export function IssueRouting() {
+  const scope = useDrawing<HTMLElement>(drawOnEnter);
+
+  return (
+    <figure ref={scope} className="m-0">
+      <WideRouting />
+      <TallRouting />
+      <figcaption className="note mt-3">Simplified drawing: where an employee report goes.</figcaption>
+    </figure>
+  );
+}

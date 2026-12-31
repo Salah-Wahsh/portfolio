@@ -62,9 +62,15 @@ export const evidence: Evidence[] = [
     context: "noon, Software Development Engineer I, Aug 2025 to present",
   },
   {
+    id: "noon-issue-routing",
+    claim:
+      "Helped build employee issue reporting across the mobile app, the Next.js portal and the FastAPI backend, and after feedback from operations staff in a live demo added routing by site and category, so a report reaches the responder team for that site, falls back to another team where a site has no responder for that category, and moves to an escalation team when it passes its deadline.",
+    context: "noon, employee issue reporting",
+  },
+  {
     id: "noon-rbac",
     claim:
-      "Integrated an existing central policy service into an API, mapping 28 permissions for an existing four-role policy, aligning REST and web access checks and modelling allowed, denied and unresolved separately so a partial policy outage fails closed only where it must.",
+      "Connected an API to a central permission service, so the API and web app follow the same access rules.",
     context: "noon, platform authorization",
   },
   {
@@ -266,16 +272,16 @@ export const work: WorkEntry[] = [
     stack: ["React Native (Expo)", "Next.js App Router", "FastAPI", "Python", "TypeScript", "Google Cloud Build", "Docker"],
     points: [
       {
+        label: "Employee issue reporting",
+        after:
+          "Helped build issue reporting across the mobile app, the Next.js portal and the FastAPI backend. After feedback from operations staff in a live demo, a report routes by site and category to the responder team for that site, falls back to another team where a site has no responder for that category, and moves to an escalation team once its deadline passes.",
+        evidenceId: "noon-issue-routing",
+      },
+      {
         label: "Workforce product",
         after:
           "Helped build the EN and AR mobile app, its FastAPI backend and the Next.js operations and admin portals, and prepared 11 Android release versions.",
         evidenceId: "noon-workforce-app",
-      },
-      {
-        label: "Authorization",
-        after:
-          "An existing central policy service integrated into an API, mapping 28 permissions for an existing four-role policy, with allowed, denied and unresolved modelled separately during a partial outage.",
-        evidenceId: "noon-rbac",
       },
       {
         label: "Shared-device sign-in",
@@ -476,7 +482,7 @@ export const timeline = [
     period: "Aug 2025 to present",
     kind: "Full time",
     place: "Cairo, Egypt",
-    points: ["noon-workforce-app", "noon-rbac"],
+    points: ["noon-workforce-app", "noon-issue-routing"],
   },
   {
     org: "AASTMT",
@@ -545,21 +551,22 @@ export const rolePresets: RolePreset[] = [
     title: "Mission brief: Forward Deployed Engineer",
     brief: [
       "Forward deployed is how I position myself. The closest match in my record is the noon work: a bilingual workforce product for operations staff who use it in Arabic and English, built with other engineers across a React Native app, a FastAPI backend and two Next.js portals, with 11 Android release versions prepared.",
-      "The other half of the job is the work inside a system that is already running. Parallelising the Android staging build took identical-source runs from 8m39s cold to 5m15s warm, shared sign-in reached 3 more Android apps behind a signature-protected provider with the restore path rechecking the live session, and an existing central policy service now answers 28 permissions for an API.",
+      "Employee issue reporting is the clearest example. I helped build it across the app, the portal and the backend. Operations staff saw it in a live demo, and their feedback changed it: a report now routes by site and category to the responder team for that site, falls back to another team where a site has no responder for that category, and moves to an escalation team once its deadline passes.",
+      "The other half of the job is the work inside a system that is already running. Parallelising the Android staging build took identical-source runs from 8m39s cold to 5m15s warm, and shared sign-in reached 3 more Android apps behind a signature-protected provider with the restore path rechecking the live session.",
       "Explaining a technical system to people who did not build it was weekly work for me. I taught Ethical Hacking and Penetration Testing to 4th years, Software Security to 3rd years and Problem Solving to 1st years, and I authored and delivered a 7-session cybersecurity track for GDSC AASTMT-Cairo.",
     ],
-    evidenceIds: ["noon-workforce-app", "noon-build-time", "noon-android-sso", "noon-rbac", "teaching-span", "siware-offline-llm"],
+    evidenceIds: ["noon-workforce-app", "noon-issue-routing", "noon-build-time", "noon-android-sso", "teaching-span", "siware-offline-llm"],
   },
   {
     id: "fullstack",
     label: "Full-Stack / Mobile SWE",
     title: "Mission brief: Full-Stack and Mobile Software Engineer",
     brief: [
-      "Front to back in one stack, in production: React Native and Expo on mobile, Next.js App Router with server-side rendering for the web portals, FastAPI and Python behind them, mostly in TypeScript. Eleven Android release versions prepared, not one launch.",
+      "Front to back in one stack, in production: React Native and Expo on mobile, Next.js App Router with server-side rendering for the web portals, FastAPI and Python behind them, mostly in TypeScript. Employee issue reporting runs across all three, and eleven Android release versions were prepared, not one launch.",
       "Before noon I contributed to the Triple A platform at STORKTECH across a React frontend, a NestJS backend and the shared TypeScript models package between them, with event-driven services and JWT and OAuth authentication, from December 2023 to August 2025, part time at first and full time from February 2025.",
       "Earlier, as an intern at Si-Ware Systems, I built an offline-LLM analytics dashboard in Node.js, React and PostgreSQL. Outside work I write systems tools in Swift and Rust and run a 10-container Linux Docker home lab.",
     ],
-    evidenceIds: ["noon-workforce-app", "noon-stack", "storktech", "siware-offline-llm", "mac-hdmi-fix", "noon-pipeline-security"],
+    evidenceIds: ["noon-workforce-app", "noon-issue-routing", "noon-stack", "storktech", "siware-offline-llm", "mac-hdmi-fix", "noon-pipeline-security"],
   },
   {
     id: "appsec",
@@ -567,7 +574,7 @@ export const rolePresets: RolePreset[] = [
     title: "Mission brief: Application Security Engineer",
     brief: [
       "Two sides that rarely sit in one person: shipping the application, and teaching how applications break. On the teaching side I ran 4th-year Ethical Hacking and Penetration Testing labs, published 8 of them as an open lab portal, and wrote 11 Software Security lab sections.",
-      "On the engineering side the work is authorization and identity in production. An existing central policy service integrated into an API over 28 permissions and a four-role policy, with allowed, denied and unresolved kept apart during a partial outage. On mobile, shared Android sign-in extended to 3 peer apps behind a signature-protected provider, logout guarded against delayed restore callbacks, and sensitive screens gated against capture.",
+      "On the engineering side the work is authorization and identity in production. Connected an API to a central permission service, so the API and web app follow the same access rules. On mobile, shared Android sign-in extended to 3 peer apps behind a signature-protected provider, logout guarded against delayed restore callbacks, and sensitive screens gated against capture.",
       "Pipeline security is part of the same job. I wired baseline-aware dependency audits, gitleaks secret scanning and Cloud Secret Manager into CI, and added automated API tests with pytest.",
     ],
     evidenceIds: ["noon-rbac", "noon-android-sso", "noon-pipeline-security", "eh-aast-portal", "eh-aast-labs", "sws-curriculum", "nbe"],

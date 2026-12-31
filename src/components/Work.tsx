@@ -1,10 +1,10 @@
 import { useRef, useState, type ReactNode } from "react";
 import { work, type WorkEntry } from "../facts";
-import { CountedCells, DimensionLines, OfflineBoundary, SharedContract } from "./Drawings";
+import { DimensionLines, IssueRouting, OfflineBoundary, SharedContract } from "./Drawings";
 import { wrapIndex } from "../lib/interactive";
 
 const drawings: Record<string, ReactNode> = {
-  noon: <CountedCells count={28} columns={7} caption="28 permissions mapped for an existing four-role policy." />,
+  noon: <IssueRouting />,
   storktech: <SharedContract />,
   siware: <OfflineBoundary />,
 };
