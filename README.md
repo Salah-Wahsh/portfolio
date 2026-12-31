@@ -1,9 +1,69 @@
-# React + Vite
+# salah-wahsh.github.io/portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A field dossier rather than a portfolio template: four pieces of work written as the state before and
+the state after, an offline role-fit brief, and a written-up security posture for the page itself.
 
-Currently, two official plugins are available:
+Live at <https://salah-wahsh.github.io/portfolio/>.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
-"# salahwahsh-portfolio
+## Stack
+
+React 18, TypeScript in strict mode, Vite 6, Tailwind CSS 3, Vitest. No UI library, no animation
+library, no 3D. Two self-hosted Latin-subset `woff2` fonts, so the page makes no third-party request
+on load.
+
+```sh
+npm install
+npm run dev        # local dev server
+npm run build      # type check, then build to dist/
+npm run preview    # serve dist/ at /portfolio/
+npm run lint
+npm test
+```
+
+## How the content is sourced
+
+Everything the page states lives in `src/facts.ts`, which is the single source of truth for the page,
+the role-fit matcher, the timeline and the Worker's grounding fact set. Each claim is an `evidence`
+entry with an id, and components cite ids rather than repeating prose, so nothing can drift between
+sections. A before-and-after row carries a chart only where a real before figure exists; where it does
+not, the before is described and no number is shown.
+
+`tests/forbiddenContent.test.ts` fails the build if an em dash, placeholder prose or a phone-shaped
+number reaches the source or the built output.
+
+## Role-fit and mission brief
+
+The drawer has two modes, and offline is the default.
+
+**Offline** is the whole feature on its own. Each preset returns a hand-written brief with the
+evidence behind it and an explicit list of what that role asks for that the facts do not cover. A
+pasted job description is matched by deterministic string comparison against the term list in
+`src/lib/roleFit.ts`, in the browser, and nothing is sent anywhere. There is no score.
+
+**Assisted** needs `VITE_ROLE_FIT_ENDPOINT` set at build time, pointing at the Cloudflare Worker in
+[`worker/`](worker/README.md). The response is schema checked and every evidence id it cites must
+resolve against `src/facts.ts`; a timeout, an error, a 429 or output that fails validation falls back
+to the offline brief and says why. The Worker has not been deployed; `worker/README.md` has the exact
+steps.
+
+When an endpoint is set, Vite injects its origin into the page's `connect-src` directive, so the
+configured proxy is the only origin the page may call.
+
+## Accessibility and performance
+
+One native `<dialog>` primitive backs the command palette and both drawers, so focus trapping, focus
+return and Escape come from the platform. `Cmd+K` and `Ctrl+K` open the palette, and a visible button
+does the same for touch. The home lab topology is DOM text, operable by keyboard, with a written text
+equivalent. `prefers-reduced-motion` is honoured. The layout holds at 360px with no horizontal
+scrolling.
+
+GitHub Pages cannot set response headers, so the Content Security Policy ships as a meta tag. The
+"Inspect security posture" drawer lists every control that actually exists in this repository, split
+by whether it is live on the static site or only applies once the Worker is deployed, and names the
+limits of each.
+
+## Deploy
+
+A push to `main` runs `.github/workflows/deployment.yml`, which lints, type checks, tests, builds,
+re-checks the built output and publishes `dist/` to the `gh-pages` branch that Pages serves. `dist/`
+is not committed.

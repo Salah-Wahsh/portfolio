@@ -1,0 +1,20 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "salah-role-fit-proxy",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-31",
+  "observability": { "enabled": true },
+  "ai": { "binding": "AI" },
+  "ratelimits": [
+    {
+      "name": "ROLE_FIT_LIMITER",
+      // Any positive integer, unique within the account. Bindings that share it share counters.
+      "namespace_id": "1701",
+      "simple": { "limit": 6, "period": 60 }
+    }
+  ],
+  "vars": {
+    // Exact origins only. An origin is scheme, host and port, with no path.
+    "ALLOWED_ORIGINS": "https://salah-wahsh.github.io"
+  }
+}
