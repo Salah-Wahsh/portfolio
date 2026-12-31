@@ -33,7 +33,7 @@ const staticControls: Control[] = [
   {
     name: "Proxy responses are validated before display",
     detail:
-      "A response is only rendered if it matches the expected shape and every evidence id it cites resolves to an entry in the page's own fact set. A response that fails either check is discarded and the offline brief is shown instead, with the reason stated.",
+      "A response is only rendered if it matches the expected shape and every evidence id it cites resolves to one of the facts this page is built from. A response that fails either check is discarded and the offline brief is shown instead, with the reason stated.",
   },
 ];
 
@@ -63,21 +63,21 @@ const workerControls: Control[] = [
   {
     name: "The facts live on the server",
     detail:
-      "The fact set the model is grounded on is compiled into the Worker. The client sends a preset id and free text and cannot add, replace or reorder a single fact.",
+      "The facts the model is grounded on are compiled into the Worker. The client sends a preset id and free text and cannot add, replace or reorder a single fact.",
   },
   {
     name: "No key, no tools, no reachable secrets",
     detail:
       "The Worker uses the Cloudflare Workers AI binding, so there is no model API key anywhere in the project. The model is given no tools, no function calls, no network access and no binding of its own.",
   },
-  { name: "Bounded output", detail: "max_tokens is set, temperature is low, and the response is parsed as JSON and schema checked. Evidence ids that are not in the server-side fact set cause the whole response to be rejected." },
+  { name: "Bounded output", detail: "max_tokens is set, temperature is low, and the response is parsed as JSON and schema checked. Evidence ids that are not in the server-side facts cause the whole response to be rejected." },
   { name: "Generic errors and no transcript logging", detail: "Failures return a short generic message with no internal detail, and the pasted text is never written to a log." },
 ];
 
 const limits = [
   "GitHub Pages serves static files and cannot set response headers, so the Content Security Policy is delivered as a meta tag. A meta policy cannot carry frame-ancestors, and there is no Strict-Transport-Security, X-Content-Type-Options or Permissions-Policy header. Framing protection and HSTS are therefore outside this page's control.",
   "style-src has to allow 'unsafe-inline' because React sets a handful of layout values as inline style attributes. A style injection is a lower bar here than a script injection would be.",
-  "Prompt injection is reduced, not eliminated. Delimiting, a fact set the client cannot touch, no tools and schema validation on the way out together bound what a successful injection can do to writing text that fails validation or writing text that is wrong. None of that makes the model immune to being talked round.",
+  "Prompt injection is reduced, not eliminated. Delimiting, facts the client cannot touch, no tools and schema validation on the way out together bound what a successful injection can do to writing text that fails validation or writing text that is wrong. None of that makes the model immune to being talked round.",
   "The rate-limiting binding counts per Cloudflare location and is approximate, so a determined distributed client can exceed the nominal limit. IP-based limiting is a cost control, not an identity control.",
   "The security claims on this page are about this page and its proxy. Nothing here describes or exposes a control belonging to any employer, university or third-party service.",
 ];

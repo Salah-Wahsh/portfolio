@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { MAX_JOB_CHARS, groupMatches, matchJobDescription } from "./roleFit";
-import { evidence, rolePresets } from "../facts";
+import { evidence, fieldReports, rolePresets } from "../facts";
 
 const terms = (text: string) => matchJobDescription(text).matched.map((match) => match.term);
 const gaps = (text: string) => matchJobDescription(text).unmatched.map((item) => item.term);
@@ -16,18 +16,23 @@ describe("matchJobDescription", () => {
     expect(fastapi?.evidence.every((item) => item.claim.length > 0)).toBe(true);
   });
 
-  it("reports what the description asks for that the fact set does not support", () => {
-    const result = matchJobDescription("Strong Kubernetes and Terraform experience, plus an OSCP.");
+  it("reports what the description asks for that the record does not support", () => {
+    const result = matchJobDescription("Strong Terraform experience, plus an OSCP.");
     expect(result.matched).toHaveLength(0);
     expect(result.unmatched.map((item) => item.term)).toEqual([
-      "Kubernetes",
       "Infrastructure as code",
       "Offensive security certification",
     ]);
   });
 
+  it("claims no customer-site deployment work and reports it as a gap", () => {
+    const result = matchJobDescription("Forward deployed engineer, comfortable working from a customer site.");
+    expect(result.matched).toHaveLength(0);
+    expect(result.unmatched.map((item) => item.term)).toEqual(["On-site or customer-site deployment engagements"]);
+  });
+
   it("never scores: it only ever returns matches and gaps", () => {
-    const result = matchJobDescription("React, Kubernetes");
+    const result = matchJobDescription("React, Terraform");
     expect(Object.keys(result).sort()).toEqual(["matched", "recognisedNothing", "truncated", "unmatched"]);
   });
 
@@ -52,11 +57,12 @@ describe("matchJobDescription", () => {
   });
 
   it("flags and truncates input past the cap without throwing", () => {
-    const padded = `${"filler ".repeat(2000)}kubernetes`;
+    const padded = `${"filler ".repeat(2000)}terraform`;
     expect(padded.length).toBeGreaterThan(MAX_JOB_CHARS);
     const result = matchJobDescription(padded);
     expect(result.truncated).toBe(true);
-    expect(result.unmatched.map((item) => item.term)).not.toContain("Kubernetes");
+    expect(result.unmatched.map((item) => item.term)).not.toContain("Infrastructure as code");
+    expect(matchJobDescription("terraform").unmatched.map((item) => item.term)).toContain("Infrastructure as code");
   });
 
   it("distinguishes an unrecognised description from a poor fit", () => {
@@ -78,7 +84,7 @@ describe("matchJobDescription", () => {
   });
 });
 
-describe("fact set integrity", () => {
+describe("profile facts integrity", () => {
   it("gives every evidence entry a unique id", () => {
     const ids = evidence.map((item) => item.id);
     expect(new Set(ids).size).toBe(ids.length);
@@ -91,10 +97,22 @@ describe("fact set integrity", () => {
     }
   });
 
-  it("gives every preset a hand-written brief and at least one honest gap", () => {
+  it("gives every preset a hand-written brief and cites the work behind it", () => {
     for (const preset of rolePresets) {
       expect(preset.brief.length).toBeGreaterThanOrEqual(2);
-      expect(preset.watchouts.length).toBeGreaterThanOrEqual(1);
+      expect(preset.brief.every((paragraph) => paragraph.trim().length > 0)).toBe(true);
+      expect(preset.evidenceIds.length).toBeGreaterThanOrEqual(1);
+    }
+  });
+
+  it("names a source for every field report row and omits an empty before", () => {
+    const ids = new Set(evidence.map((item) => item.id));
+    for (const report of fieldReports) {
+      for (const transition of report.transitions) {
+        expect(ids.has(transition.evidenceId), `${report.id}/${transition.label}`).toBe(true);
+        expect(transition.before === undefined || transition.before.trim().length > 0).toBe(true);
+        if (transition.metric) expect(transition.before, `${transition.label} charts without a before`).toBeTruthy();
+      }
     }
   });
 
@@ -105,7 +123,7 @@ describe("fact set integrity", () => {
         "react native android arabic fastapi nestjs node.js postgres rest event-driven",
         "data pipeline bigquery performance google cloud aws docker ci/cd linux tls self-hosted",
         "oauth rbac owasp penetration testing gitleaks soc active directory jest llm machine learning",
-        "customer-facing mentor agile algorithm bachelor blockchain",
+        "mentor agile algorithm bachelor blockchain",
       ].join(" "),
     );
     expect(all.matched.length).toBeGreaterThan(30);

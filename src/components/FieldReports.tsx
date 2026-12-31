@@ -51,18 +51,22 @@ function Report({ report }: { report: FieldReport }) {
           return (
             <li key={transition.label} className="border-b border-rule p-4 last:border-b-0 sm:p-5">
               <p className="label">{transition.label}</p>
-              <div className="mt-3 grid gap-4 sm:grid-cols-2 sm:gap-6">
-                <div className="sm:border-r sm:border-rule sm:pr-6">
-                  <p className="font-mono text-[0.6875rem] uppercase tracking-[0.14em] text-faint">Before</p>
-                  <p className="mt-2 text-pretty text-sm leading-relaxed text-muted">{transition.before}</p>
-                </div>
+              <div className={`mt-3 grid gap-4 sm:gap-6 ${transition.before ? "sm:grid-cols-2" : ""}`}>
+                {transition.before ? (
+                  <div className="sm:border-r sm:border-rule sm:pr-6">
+                    <p className="font-mono text-[0.6875rem] uppercase tracking-[0.14em] text-faint">Before</p>
+                    <p className="mt-2 text-pretty text-sm leading-relaxed text-muted">{transition.before}</p>
+                  </div>
+                ) : null}
                 <div>
-                  <p className="font-mono text-[0.6875rem] uppercase tracking-[0.14em] text-accent">After</p>
+                  <p className="font-mono text-[0.6875rem] uppercase tracking-[0.14em] text-accent">
+                    {transition.before ? "After" : "Delivered"}
+                  </p>
                   <p className="mt-2 text-pretty text-sm leading-relaxed text-ink">{transition.after}</p>
                 </div>
               </div>
               {transition.metric ? <Metric metric={transition.metric} /> : null}
-              {source ? <p className="mt-3 border-t border-rule pt-3 text-xs text-faint">Source: {source.context}</p> : null}
+              {source ? <p className="mt-3 border-t border-rule pt-3 text-xs text-faint">{source.context}</p> : null}
             </li>
           );
         })}

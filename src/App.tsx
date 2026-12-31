@@ -55,7 +55,7 @@ export default function App() {
           id="field-reports"
           index="01"
           title="Field reports"
-          lede="Four pieces of work, each written as the state before and the state after. Every row names the source it comes from, and a chart appears only where a before figure exists."
+          lede="Four pieces of work, each written as the state before and the state after. Where there is no measured starting point, the row shows what was delivered."
         >
           <FieldReports />
         </Section>
@@ -64,7 +64,7 @@ export default function App() {
           id="infrastructure"
           index="02"
           title="Self-hosted infrastructure"
-          lede={`A ${homelab.containerCount}-container Docker stack on one Linux host. Select a service to read its role and its routing relationship, or open the text equivalent.`}
+          lede={`A ${homelab.containerCount}-container Docker stack on one Linux host. Select a service to read what it does, or open the text equivalent of the diagram.`}
         >
           <Topology />
         </Section>
@@ -82,7 +82,7 @@ export default function App() {
           <Credentials />
         </Section>
 
-        <Section id="capabilities" index="05" title="Capabilities" lede="What the role-fit matcher reads a job description against.">
+        <Section id="capabilities" index="05" title="Capabilities" lede="The stack I work in, and the security ground I teach and build on.">
           <dl className="grid gap-px border border-rule bg-rule sm:grid-cols-2">
             {skills.map((group) => (
               <div key={group.group} className="bg-card p-4 last:col-span-full">

@@ -1,13 +1,13 @@
 import { useId, useState } from "react";
 import { Dialog } from "./Dialog";
-import { generalWatchouts, rolePresets, type Evidence, type RolePreset } from "../facts";
+import { rolePresets, type Evidence, type RolePreset } from "../facts";
 import { MAX_JOB_CHARS, evidenceFor, groupMatches, matchJobDescription, type OfflineMatch } from "../lib/roleFit";
 import { endpointUrl, requestRemoteBrief, type RemoteBrief } from "../lib/roleFitEndpoint";
 
 type Outcome =
   | { kind: "preset"; preset: RolePreset; evidence: Evidence[] }
   | { kind: "job"; match: OfflineMatch }
-  | { kind: "remote"; brief: RemoteBrief };
+  | { kind: "remote"; brief: RemoteBrief; compared: boolean };
 
 const fallbackReason: Record<string, string> = {
   "rate-limited": "the proxy is rate limiting this address",
@@ -30,7 +30,7 @@ function EvidenceList({ items }: { items: readonly Evidence[] }) {
   );
 }
 
-function Watchouts({ items, title }: { items: readonly string[]; title: string }) {
+function UnmatchedList({ items, title }: { items: readonly string[]; title: string }) {
   return (
     <section className="border border-rule bg-card p-4">
       <h3 className="label">{title}</h3>
@@ -71,7 +71,7 @@ export function RoleFitDrawer({ open, onClose }: { open: boolean; onClose: () =>
     setPending(false);
 
     if (remote.ok) {
-      setOutcome({ kind: "remote", brief: remote.value });
+      setOutcome({ kind: "remote", brief: remote.value, compared: text.trim().length > 0 });
       return;
     }
     setNotice(`Fell back to the offline brief because ${fallbackReason[remote.reason] ?? "the proxy was unreachable"}.`);
@@ -85,22 +85,21 @@ export function RoleFitDrawer({ open, onClose }: { open: boolean; onClose: () =>
       open={open}
       onClose={onClose}
       title="Role-fit and mission brief"
-      subtitle="Pick a role or paste a job description. Every claim below is linked to the evidence it rests on."
+      subtitle="Pick a role, or paste a job description to compare it against my record."
     >
       <div className="flex flex-col gap-6">
         <section
           className="border border-rule bg-card p-4"
-          aria-label="How this brief is produced"
+          aria-label="How this brief is written"
         >
           <p className="label">Mode / {activeMode}</p>
           <p className="mt-3 text-sm leading-relaxed text-muted">
             {proxyConfigured
-              ? "A language-model proxy is configured for this build. It is given a fixed, server-side fact set and asked to write the brief; its output is validated before it is shown, and anything that fails validation falls back to the offline brief below."
-              : "No language-model proxy is configured for this build, so this runs fully offline. Presets return hand-written briefs, and a pasted job description is matched against a fixed skill and evidence list by plain string matching in your browser. The text you paste is never sent anywhere."}
+              ? "A small proxy of mine writes the brief from a fixed set of facts held on the server. What it returns is checked before it is shown, and anything that fails the check falls back to the brief I wrote by hand."
+              : "This runs entirely in your browser. Each preset returns a brief I wrote by hand, and a pasted job description is compared against my skills and the work behind them by plain word matching. The text you paste never leaves the page."}
           </p>
           <p className="mt-2 text-sm leading-relaxed text-muted">
-            There is no fit score or percentage here. A match is shown with the evidence behind it, and anything the fact set does
-            not support is listed as unmatched rather than reworded.
+            There is no fit score or percentage. Every match is shown with the work it rests on.
           </p>
         </section>
 
@@ -152,7 +151,7 @@ export function RoleFitDrawer({ open, onClose }: { open: boolean; onClose: () =>
               disabled={pending || jobText.trim().length === 0}
               onClick={() => void submit(null, jobText)}
             >
-              {pending ? "Working" : "Match against the fact set"}
+              {pending ? "Working" : "Compare with my record"}
             </button>
           </div>
         </section>
@@ -170,9 +169,8 @@ export function RoleFitDrawer({ open, onClose }: { open: boolean; onClose: () =>
                   {paragraph}
                 </p>
               ))}
-              <h4 className="label">Evidence behind this brief</h4>
+              <h4 className="label">The work behind it</h4>
               <EvidenceList items={outcome.evidence} />
-              <Watchouts items={outcome.preset.watchouts} title="What this role asks for that the facts do not cover" />
             </section>
           ) : null}
 
@@ -184,10 +182,10 @@ export function RoleFitDrawer({ open, onClose }: { open: boolean; onClose: () =>
                   {paragraph}
                 </p>
               ))}
-              <h4 className="label">Evidence the proxy cited</h4>
+              <h4 className="label">The work it cited</h4>
               <EvidenceList items={outcome.brief.evidence} />
-              {outcome.brief.unmatched.length > 0 ? (
-                <Watchouts items={outcome.brief.unmatched} title="Listed by the proxy as unsupported" />
+              {outcome.compared && outcome.brief.unmatched.length > 0 ? (
+                <UnmatchedList items={outcome.brief.unmatched} title="Asked for in that description, and not in my record" />
               ) : null}
             </section>
           ) : null}
@@ -207,8 +205,8 @@ export function RoleFitDrawer({ open, onClose }: { open: boolean; onClose: () =>
 
               {outcome.match.recognisedNothing ? (
                 <p className="text-sm leading-relaxed text-muted">
-                  Nothing in that text matched a term in the fact set, in either direction. That usually means the requirements
-                  are phrased in a vocabulary this matcher does not carry, so treat it as no result rather than a poor fit.
+                  Nothing in that text matched a term this comparison knows, in either direction. That usually means the
+                  requirements are phrased in a vocabulary it does not carry, so read it as no result rather than a poor fit.
                 </p>
               ) : null}
 
@@ -233,15 +231,14 @@ export function RoleFitDrawer({ open, onClose }: { open: boolean; onClose: () =>
               ))}
 
               {outcome.match.unmatched.length > 0 ? (
-                <Watchouts
+                <UnmatchedList
                   items={outcome.match.unmatched.map((item) => item.term)}
-                  title="Asked for in that description, not supported by the facts"
+                  title="Asked for in that description, and not in my record"
                 />
               ) : null}
             </section>
           ) : null}
 
-          {outcome ? <Watchouts items={generalWatchouts} title="Standing caveats" /> : null}
         </div>
       </div>
     </Dialog>

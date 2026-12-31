@@ -23,10 +23,10 @@ npm test
 ## How the content is sourced
 
 Everything the page states lives in `src/facts.ts`, which is the single source of truth for the page,
-the role-fit matcher, the timeline and the Worker's grounding fact set. Each claim is an `evidence`
-entry with an id, and components cite ids rather than repeating prose, so nothing can drift between
-sections. A before-and-after row carries a chart only where a real before figure exists; where it does
-not, the before is described and no number is shown.
+the role-fit matcher, the timeline and the facts the Worker grounds its model on. Each claim is an
+`evidence` entry with an id, and components cite ids rather than repeating prose, so nothing can drift
+between sections. A row carries a chart only where a real before figure exists; where no before is
+recorded at all, the row shows the delivered work with no before column.
 
 `tests/forbiddenContent.test.ts` fails the build if an em dash, placeholder prose or a phone-shaped
 number reaches the source or the built output.
@@ -35,10 +35,10 @@ number reaches the source or the built output.
 
 The drawer has two modes, and offline is the default.
 
-**Offline** is the whole feature on its own. Each preset returns a hand-written brief with the
-evidence behind it and an explicit list of what that role asks for that the facts do not cover. A
-pasted job description is matched by deterministic string comparison against the term list in
-`src/lib/roleFit.ts`, in the browser, and nothing is sent anywhere. There is no score.
+**Offline** is the whole feature on its own. Each preset returns a hand-written brief with the work
+behind it. A pasted job description is matched by deterministic string comparison against the term
+list in `src/lib/roleFit.ts`, in the browser, and nothing is sent anywhere. Only a pasted description
+gets the unmatched list, naming what it asks for that the record does not support. There is no score.
 
 **Assisted** needs `VITE_ROLE_FIT_ENDPOINT` set at build time, pointing at the Cloudflare Worker in
 [`worker/`](worker/README.md). The response is schema checked and every evidence id it cites must

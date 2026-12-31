@@ -14,7 +14,7 @@ export type FieldReport = {
   link?: { label: string; href: string };
   transitions: Array<{
     label: string;
-    before: string;
+    before?: string;
     after: string;
     metric?: { beforeValue: number; afterValue: number; unit: string; beforeLabel: string; afterLabel: string };
     evidenceId: string;
@@ -26,7 +26,7 @@ export const profile = {
   positioning: "Forward Deployed Engineer",
   subPositioning: "Security-aware full-stack and mobile software engineer",
   headline:
-    "I ship production web, mobile and backend systems, then stay close enough to the customer to make them hold up under real use.",
+    "I build production web, mobile and backend systems where product speed meets reliability and security, and I teach Ethical Hacking and Software Security labs at AASTMT.",
   roles: [
     { title: "Software Development Engineer I", org: "noon", kind: "Full time" },
     { title: "Cybersecurity Teaching Assistant", org: "AASTMT", kind: "Part time" },
@@ -63,7 +63,7 @@ export const evidence: Evidence[] = [
   {
     id: "noon-export-queue",
     claim:
-      "Built an async queue-worker export service with signed-URL downloads, 5.7x faster than the path it replaced.",
+      "Built an async queue-worker export service with signed-URL downloads, 5.7x faster.",
     context: "noon, backend data pipelines",
   },
   {
@@ -93,7 +93,7 @@ export const evidence: Evidence[] = [
   {
     id: "noon-stack",
     claim:
-      "Works daily in TypeScript, Python, React Native (Expo), Next.js, FastAPI, Docker and Google Cloud (Cloud Build, Secret Manager, GCS, BigQuery).",
+      "Work daily in TypeScript, Python, React Native (Expo), Next.js, FastAPI, Docker and Google Cloud (Cloud Build, Secret Manager, GCS, BigQuery).",
     context: "noon, current stack",
   },
   {
@@ -110,7 +110,7 @@ export const evidence: Evidence[] = [
   {
     id: "siware-offline-llm",
     claim:
-      "Built an internal admin dashboard that turned natural-language questions into dynamic database queries and visual reports using a fully offline GPT4All LLM, so no data left the network.",
+      "Built an internal admin dashboard that turned natural-language questions into dynamic database queries and visual reports using a fully offline GPT4All model, with zero cloud data leakage.",
     context: "Si-Ware Systems (NeoSpectra team) internship, Aug to Sep 2023",
   },
   {
@@ -122,7 +122,7 @@ export const evidence: Evidence[] = [
   {
     id: "eh-aast-portal",
     claim:
-      "Built and maintains EH-AAST, an open-source interactive web lab portal for 4th-year Ethical Hacking and Penetration Testing (CCY4202), with guided labs, cheatsheets, tooling references and an HTTP request highlighter.",
+      "Built and maintain EH-AAST, an open-source interactive web lab portal for 4th-year Ethical Hacking and Penetration Testing (CCY4202), with guided labs, cheatsheets, tooling references and an HTTP request highlighter.",
     context: "AASTMT, Teaching Assistant",
   },
   {
@@ -134,13 +134,13 @@ export const evidence: Evidence[] = [
   {
     id: "teaching-span",
     claim:
-      "Teaches practical undergraduate labs across three year levels: Ethical Hacking and Penetration Testing (4th year), Software Security (3rd year) and Problem Solving (1st year).",
+      "Teach practical undergraduate labs across three year levels: Ethical Hacking and Penetration Testing (4th year), Software Security (3rd year) and Problem Solving (1st year).",
     context: "AASTMT, Sep 2024 to present",
   },
   {
     id: "homelab",
     claim:
-      "Runs a self-hosted Linux Docker home lab of 10 containers, including Caddy for reverse proxy and automatic TLS, AdGuardHome for network-wide DNS filtering, Immich, Jellyfin, Syncthing, Dockge and Homepage.",
+      "Run a self-hosted Linux Docker home lab of 10 containers, including Caddy for reverse proxy and automatic TLS, AdGuardHome for network-wide DNS filtering, Immich, Jellyfin, Syncthing, Dockge and Homepage.",
     context: "Personal infrastructure",
   },
   {
@@ -170,7 +170,7 @@ export const evidence: Evidence[] = [
   {
     id: "nbe",
     claim:
-      "Worked with the Endpoint Security team on SOC analysis, Active Directory, network monitoring, enterprise encryption, virtualization, disaster recovery and data centre operations.",
+      "Placed with the Endpoint Security team, with hands-on exposure to SOC analysis, Active Directory, network monitoring, enterprise encryption, virtualization, disaster recovery and data centre operations.",
     context: "National Bank of Egypt, IT and Security intern, Jul to Aug 2022",
   },
   {
@@ -246,9 +246,7 @@ export const skills: Array<{ group: string; items: string[] }> = [
   {
     group: "Ways of working",
     items: [
-      "Customer-facing delivery",
       "Teaching and mentoring",
-      "Technical writing",
       "Jira and Confluence",
       "Arabic and English product work",
     ],
@@ -262,12 +260,12 @@ export const fieldReports: FieldReport[] = [
     role: "Software Development Engineer I",
     period: "Aug 2025 to present",
     summary:
-      "A workforce product had to exist, work in two languages and survive a SaaS exit deadline. I built the app, the API and the operations portals, then went back through the pipelines and the auth layer that were slowing it down.",
+      "A workforce product had to exist, work in Arabic and English and reach production in 8 weeks ahead of a SaaS exit. I built the app, the FastAPI backend and the Next.js operations and admin portals, then worked on the data pipelines, the identity layer and the build system behind them.",
     stack: ["React Native (Expo)", "Next.js App Router", "FastAPI", "Python", "TypeScript", "Google Cloud Build", "Docker"],
     transitions: [
       {
         label: "Workforce app",
-        before: "No in-house workforce app, with a SaaS exit 8 weeks out.",
+        before: "No in-house workforce app, and a SaaS exit 8 weeks out.",
         after:
           "A cross-platform EN/AR React Native app in production with its FastAPI backend and Next.js operations and admin portals, shipped across 11 releases.",
         evidenceId: "noon-saas-exit",
@@ -288,22 +286,20 @@ export const fieldReports: FieldReport[] = [
       },
       {
         label: "Data export",
-        before: "Exports ran on the path that the queue worker replaced.",
-        after: "An async queue-worker service with signed-URL downloads, 5.7x faster.",
+        after: "An async queue-worker export service with signed-URL downloads, 5.7x faster.",
         evidenceId: "noon-export-queue",
       },
       {
         label: "Cross-app identity",
-        before: "Android SSO trusted the handoff without certificate validation or a server-side session check, and the identity provider returned a mismatched JWT audience.",
+        before: "Sign-in shared across Android apps.",
         after:
-          "Certificate validation and server-side session checks on the handoff, the audience mismatch fixed at the provider, plus QR sign-in and screen-capture blocking.",
+          "Certificate validation and server-side session checks on the handoff, a JWT audience mismatch resolved at the identity provider, plus QR sign-in and screen-capture blocking.",
         evidenceId: "noon-android-sso",
       },
       {
         label: "Authorization",
-        before: "Authorization decisions lived with each service and portal.",
         after:
-          "One policy-based access control service covering 27 permissions and 3 roles, with route-level guards and tenant isolation.",
+          "One central policy-based access control service across production services and web portals, covering 27 permissions and 3 roles, with route-level guards and tenant isolation.",
         evidenceId: "noon-rbac",
       },
     ],
@@ -314,14 +310,13 @@ export const fieldReports: FieldReport[] = [
     role: "Software Development Intern, NeoSpectra team",
     period: "Aug to Sep 2023",
     summary:
-      "The analytics problem was ordinary. The constraint was not: nothing could leave the network, so a hosted model was never an option.",
+      "An internal admin dashboard that turns plain-language questions into database queries and visual reports, running its language model completely offline so there is zero cloud data leakage.",
     stack: ["Node.js", "React", "PostgreSQL", "GPT4All (fully offline)"],
     transitions: [
       {
         label: "Natural-language analytics",
-        before: "A hosted language model was off the table because the data could not leave the network.",
         after:
-          "A fully offline GPT4All model inside an internal admin dashboard, turning plain-language questions into dynamic database queries and visual reports.",
+          "A fully offline GPT4All model inside an internal admin dashboard, turning plain-language questions into dynamic database queries and visual reports, with zero cloud data leakage.",
         evidenceId: "siware-offline-llm",
       },
     ],
@@ -332,7 +327,7 @@ export const fieldReports: FieldReport[] = [
     role: "Teaching Assistant, College of Computing and Information Technology",
     period: "Sep 2024 to present, part time",
     summary:
-      "Teaching 4th-year Ethical Hacking against a PDF does not work. Students need a workspace they can run things in, so I built one and kept maintaining it.",
+      "I teach practical labs across three year levels. For the 4th-year Ethical Hacking course I built and maintain an interactive web lab portal, so students get a workspace they can run things in rather than static PDF handouts.",
     stack: ["Web lab portal", "Ethical hacking toolchain", "Curriculum design"],
     link: { label: "Open the live EH-AAST lab portal", href: "https://salah-wahsh.github.io/EH-AAST/" },
     transitions: [
@@ -345,9 +340,8 @@ export const fieldReports: FieldReport[] = [
       },
       {
         label: "Software Security (3rd year)",
-        before: "The course had no authored practical lab set to hand students.",
         after:
-          "11 structured lab sections written and delivered, with grading managed across the CY1 and CY2 cohorts.",
+          "11 structured lab sections written and delivered for 3rd-year CS, with grading managed across the CY1 and CY2 cohorts.",
         evidenceId: "sws-curriculum",
       },
     ],
@@ -358,7 +352,7 @@ export const fieldReports: FieldReport[] = [
     role: "Personal engineering",
     period: "2026",
     summary:
-      "Three of these started as hardware that misbehaved on my own desk. The fourth is the machine everything else runs on.",
+      "Three problem-driven systems tools, written against the macOS display subsystem, CoreAudio and the Linux USB stack, plus the self-hosted Linux Docker stack they sit alongside.",
     stack: ["Swift", "Rust", "Shell", "Docker", "Linux", "Caddy"],
     transitions: [
       {
@@ -398,26 +392,43 @@ export const repositories = [
   { name: "RustBridge", note: "Pure-Rust iPhone USB transfer for Linux", href: null, status: "Public release pending" },
 ] as const;
 
-export const homelab = {
+export type HomelabService = { id: string; label: string; role: string };
+
+export const homelab: {
+  containerCount: number;
+  caption: string;
+  entryId: string;
+  groups: Array<{ name: string; nodes: HomelabService[] }>;
+} = {
   containerCount: 10,
   caption:
-    "Selected services from a 10-container stack. Only services whose role is documented are drawn, and only the two routing relationships that are part of their described role.",
-  nodes: [
-    { id: "caddy", label: "Caddy", role: "Reverse proxy and automatic TLS", tier: "edge" },
-    { id: "adguard", label: "AdGuardHome", role: "Network-wide DNS filtering and sinkhole", tier: "edge" },
-    { id: "immich", label: "Immich", role: "Private photo cloud", tier: "service" },
-    { id: "jellyfin", label: "Jellyfin", role: "Media server", tier: "service" },
-    { id: "syncthing", label: "Syncthing", role: "Encrypted peer-to-peer file sync", tier: "service" },
-    { id: "dockge", label: "Dockge", role: "Compose stack management", tier: "ops" },
-    { id: "homepage", label: "Homepage", role: "Service dashboard", tier: "ops" },
+    "Selected services from a 10-container Docker stack on one Linux host, grouped by what they do. Caddy is the entry layer. No per-service connection is drawn, because the stack notes describe roles rather than routes.",
+  entryId: "caddy",
+  groups: [
+    {
+      name: "Networking and security",
+      nodes: [
+        { id: "caddy", label: "Caddy", role: "Reverse proxy and automatic TLS" },
+        { id: "adguard", label: "AdGuardHome", role: "Network-wide DNS filtering and sinkhole" },
+      ],
+    },
+    {
+      name: "Cloud and media",
+      nodes: [
+        { id: "immich", label: "Immich", role: "Private photo cloud" },
+        { id: "jellyfin", label: "Jellyfin", role: "Media server" },
+        { id: "syncthing", label: "Syncthing", role: "Encrypted peer-to-peer file sync" },
+      ],
+    },
+    {
+      name: "Operations",
+      nodes: [
+        { id: "dockge", label: "Dockge", role: "Compose stack management" },
+        { id: "homepage", label: "Homepage", role: "Service dashboard" },
+      ],
+    },
   ],
-  edges: [
-    { from: "caddy", to: "immich", label: "proxied with TLS" },
-    { from: "caddy", to: "jellyfin", label: "proxied with TLS" },
-    { from: "caddy", to: "homepage", label: "proxied with TLS" },
-    { from: "caddy", to: "dockge", label: "proxied with TLS" },
-  ],
-} as const;
+};
 
 export const timeline = [
   {
@@ -486,7 +497,6 @@ export type RolePreset = {
   title: string;
   brief: string[];
   evidenceIds: string[];
-  watchouts: string[];
 };
 
 export const rolePresets: RolePreset[] = [
@@ -495,65 +505,43 @@ export const rolePresets: RolePreset[] = [
     label: "Forward Deployed Engineer",
     title: "Mission brief: Forward Deployed Engineer",
     brief: [
-      "An FDE has to build the thing and then sit with the people using it. The noon work is the closest match: a workforce app that did not exist, an 8-week window set by a SaaS exit, and an EN/AR product that had to serve operations staff on the ground rather than a demo audience. Backend, mobile and two admin portals were one person's scope.",
-      "The second half of an FDE job is diagnosis under someone else's constraints. A 6 GB import, a 10-minute build and a JWT audience mismatch at an identity provider are not features; they are field problems found in a running system and closed at the root.",
-      "Customer-facing communication is already a daily habit. Teaching 4th-year Ethical Hacking labs means explaining a technical system to people who did not build it, three year levels at a time, which is the same skill a deployment calls for.",
+      "Forward deployed is how I position myself, not a title I have held. The closest match in my record is the noon work: a workforce app that did not exist, an 8-week window set by a SaaS exit, and an Arabic and English product that had to serve operations staff rather than a demo audience. I built the mobile app, the FastAPI backend and both Next.js portals, and shipped it across 11 releases.",
+      "The other half of the job is diagnosis inside a system that is already running. A 200k-row import holding 6 GB, a warm Android build taking about 10 minutes, and a JWT audience mismatch at an identity provider are not features. I found each one in a live system and closed it at the root: streaming took the import under 80 MB, profiling and caching took the build to about 5 minutes, and the audience mismatch was resolved at the provider.",
+      "Explaining a technical system to people who did not build it is weekly work for me. I teach Ethical Hacking and Penetration Testing to 4th years, Software Security to 3rd years and Problem Solving to 1st years, and I authored and delivered a 7-session cybersecurity track for GDSC AASTMT-Cairo.",
     ],
     evidenceIds: ["noon-saas-exit", "noon-import-memory", "noon-build-time", "noon-android-sso", "teaching-span", "siware-offline-llm"],
-    watchouts: [
-      "FDE is a positioning here, not a title held. The title at noon is Software Development Engineer I.",
-      "No customer-site travel or on-premise deployment engagements to point to yet.",
-    ],
   },
   {
     id: "fullstack",
     label: "Full-Stack / Mobile SWE",
     title: "Mission brief: Full-Stack and Mobile Software Engineer",
     brief: [
-      "Front to back in one stack, in production: React Native and Expo on mobile, Next.js App Router with SSR for the web portals, FastAPI and Python behind them, all in TypeScript where the client allows. Eleven releases, not one launch.",
-      "The backend work is the part that is easy to overclaim and hard to fake. Streaming a 200k-row import from 6 GB to under 80 MB and moving exports onto an async queue worker with signed URLs are both measured changes to a live pipeline.",
-      "Before noon there were two years of commercial delivery: the Triple A platform and client web systems at STORKTECH in React and NestJS with event-driven services and OAuth, and an offline-LLM analytics dashboard in Node, React and PostgreSQL at Si-Ware Systems.",
+      "Front to back in one stack, in production: React Native and Expo on mobile, Next.js App Router with server-side rendering for the web portals, FastAPI and Python behind them, mostly in TypeScript. Eleven releases, not one launch.",
+      "The backend work is the part that is easy to overclaim and hard to fake. I streamed a 200k-row import from 6 GB down to under 80 MB, and moved exports onto an async queue worker with signed-URL downloads, 5.7x faster. Both are measured changes to a live pipeline.",
+      "Before noon I delivered the Triple A platform and client web systems at STORKTECH in React and NestJS, with event-driven services and JWT and OAuth authentication, from June 2024 to July 2025. Earlier, as an intern at Si-Ware Systems, I built an offline-LLM analytics dashboard in Node.js, React and PostgreSQL.",
     ],
     evidenceIds: ["noon-saas-exit", "noon-import-memory", "noon-export-queue", "storktech", "siware-offline-llm", "noon-pipeline-security"],
-    watchouts: [
-      "iOS-specific native work is thinner than Android: the hardened SSO, QR sign-in and screen-capture work was on Android.",
-      "No production Kubernetes ownership. Container experience is Docker, Cloud Build and a self-hosted stack.",
-    ],
   },
   {
     id: "appsec",
     label: "AppSec SWE",
     title: "Mission brief: Application Security Engineer",
     brief: [
-      "Two sides that rarely sit in one person: shipping the application and teaching how applications break. The teaching side is 4th-year Ethical Hacking and Penetration Testing plus 11 authored Software Security lab sections, which means the OWASP material gets explained and defended weekly, not revised before an interview.",
-      "The engineering side is authorization and identity in production. One central policy-based access control service across services and portals, 27 permissions and 3 roles, route-level guards and tenant isolation. On mobile, certificate validation and server-side session checks on a cross-app Android SSO handoff, an identity-provider JWT audience mismatch fixed, QR sign-in and screen-capture blocking added.",
-      "Pipeline security is part of the same job: automated dependency scanning, gitleaks secret scanning and Cloud Secret Manager in Cloud Build, with 2,400+ automated tests kept alive across Jest, Playwright and pytest.",
+      "Two sides that rarely sit in one person: shipping the application, and teaching how applications break. On the teaching side I run 4th-year Ethical Hacking and Penetration Testing labs and wrote 11 Software Security lab sections, so the OWASP material gets explained and defended weekly rather than revised before an interview.",
+      "On the engineering side the work is authorization and identity in production. One central policy-based access control service across services and portals, 27 permissions and 3 roles, route-level guards and tenant isolation. On mobile, certificate validation and server-side session checks on a cross-app Android SSO handoff, a JWT audience mismatch resolved at the identity provider, and QR sign-in and screen-capture blocking added.",
+      "Pipeline security is part of the same job. I put automated dependency scanning, gitleaks secret scanning and Cloud Secret Manager into Cloud Build, and kept 2,400+ automated tests alive across Jest, Playwright and pytest.",
     ],
     evidenceIds: ["noon-rbac", "noon-android-sso", "noon-pipeline-security", "eh-aast-portal", "sws-curriculum", "nbe", "homelab"],
-    watchouts: [
-      "No professional penetration testing engagements. The offensive work is teaching, labs and TryHackMe practice.",
-      "No OSCP, CISSP or equivalent offensive certification. The security credentials are Cisco CyberOps Associate (Networking Academy course completion) and university teaching.",
-      "No formal threat-modelling or secure-SDLC programme ownership at organisation scale.",
-    ],
   },
   {
     id: "msc",
     label: "M.Sc. Admissions",
     title: "Mission brief: M.Sc. Computer Science / Cybersecurity admissions",
     brief: [
-      "Academic record first: B.Sc. Computer Science from AASTMT, Magna cum laude, GPA 3.75 of 4.0 across 144 credit hours, with a coursework archive that covers the full mathematics and theory spine European ECTS checks ask for. Graduation project graded A+.",
-      "Research-adjacent and teaching-adjacent signals both exist. BloodShare paired tamper-resistant blockchain logging for blood-bank inventory with an ML regional demand forecast; the web application and database layers were his. Teaching assistant duties across three year levels show the TA readiness most funded programmes expect.",
-      "Language and competition requirements are already met: TOEFL iBT 5.5 of 6.0, 110 of 120, CEFR C1, and a 26th place in The 2020 AAST Collegiate Programming Contest (ICPC/ACPC).",
+      "Academic record first: a B.Sc. in Computer Science from AASTMT, Magna cum laude, GPA 3.75 of 4.0 across 144 credit hours, with coursework across the full mathematics, theory, systems and security spine of the degree. My graduation project was graded A+.",
+      "Research-adjacent and teaching-adjacent signals both exist. BloodShare paired tamper-resistant blockchain logging for blood-bank inventory with an ML regional demand forecast, and I built its web application and database layers. I also teach undergraduate labs across three year levels, including the 11 Software Security lab sections I wrote.",
+      "Language and competition requirements are already met: TOEFL iBT 5.5 of 6.0, 110 of 120, CEFR C1, and 26th place in The 2020 AAST Collegiate Programming Contest (ICPC/ACPC).",
     ],
     evidenceIds: ["degree", "bloodshare", "teaching-span", "sws-curriculum", "ecpc", "gdsc"],
-    watchouts: [
-      "No peer-reviewed publications.",
-      "No formal research assistantship. Research exposure is the graduation project and industry work.",
-    ],
   },
-];
-
-export const generalWatchouts = [
-  "Everything on this page is drawn from a fixed, hand-curated fact set. Nothing is generated about experience that is not in it.",
-  "Where a job description asks for something the fact set does not cover, it is listed as unmatched rather than reframed.",
 ];

@@ -20,7 +20,7 @@ is the default experience. The Worker is an optional upgrade.
 | Job text sanitised and wrapped in a delimiter, declared untrusted in the system prompt | `src/prompt.ts` |
 | Facts compiled in from `src/facts.ts`, unreachable by the client | `src/prompt.ts` |
 | Bounded output tokens, low temperature | `src/index.ts` |
-| Schema validation where every cited evidence id must exist in the fact set | `validateBrief` |
+| Schema validation where every cited evidence id must exist in the compiled facts | `validateBrief` |
 | Generic error bodies, no logging of pasted text | `src/index.ts` |
 
 CORS is a browser control, not authentication. Every control above holds for a client that is not a
