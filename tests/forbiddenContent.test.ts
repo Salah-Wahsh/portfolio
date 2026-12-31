@@ -90,4 +90,16 @@ describe("forbidden content", () => {
       expect(RULES.some((rule) => rule.pattern.test(sample)), sample).toBe(false);
     }
   });
+
+  it("resolves every lockfile package from the public npm registry", () => {
+    const lock = JSON.parse(readFileSync(join(ROOT, "package-lock.json"), "utf8")) as {
+      packages?: Record<string, { resolved?: string }>;
+    };
+    const resolved = Object.entries(lock.packages ?? {}).flatMap(([name, pkg]) =>
+      typeof pkg.resolved === "string" ? [[name, pkg.resolved] as const] : [],
+    );
+
+    expect(resolved.length).toBeGreaterThan(0);
+    expect(resolved.filter(([, url]) => !url.startsWith("https://registry.npmjs.org/"))).toEqual([]);
+  });
 });
