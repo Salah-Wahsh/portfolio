@@ -66,8 +66,37 @@
     outline-offset: 2px;
   }
 
+  dialog,
+  dialog::backdrop {
+    transition:
+      opacity 180ms ease-out,
+      translate 180ms ease-out,
+      overlay 180ms allow-discrete,
+      display 180ms allow-discrete;
+  }
+
   dialog::backdrop {
     background: rgb(7 32 52 / 0.72);
+  }
+
+  dialog:not([open]),
+  dialog:not([open])::backdrop {
+    opacity: 0;
+  }
+
+  dialog:not([open]).drawer {
+    translate: 1.5rem 0;
+  }
+
+  @starting-style {
+    dialog[open],
+    dialog[open]::backdrop {
+      opacity: 0;
+    }
+
+    dialog[open].drawer {
+      translate: 1.5rem 0;
+    }
   }
 }
 
@@ -128,27 +157,14 @@
   }
 }
 
-@keyframes draw {
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-
-@keyframes fade-in {
-  to {
-    opacity: 1;
-  }
-}
-
-.drawn {
+/* Paired with pathLength=1, so the whole stroke is one dash that GSAP can offset. */
+.ink {
   stroke-dasharray: 1;
-  stroke-dashoffset: 1;
-  animation: draw 1s ease-out var(--delay, 0s) forwards;
 }
 
-.drawn-label {
-  opacity: 0;
-  animation: fade-in 0.4s ease-out var(--delay, 0s) forwards;
+.cell-fill {
+  background-color: currentColor;
+  opacity: 0.48;
 }
 
 @media (prefers-reduced-motion: reduce) {

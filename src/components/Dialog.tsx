@@ -10,7 +10,7 @@ type Props = {
 };
 
 const shell = {
-  drawer: "fixed inset-y-0 left-auto right-0 m-0 h-full max-h-none w-full max-w-[42rem] border-l border-edge p-0",
+  drawer: "drawer fixed inset-y-0 left-auto right-0 m-0 h-full max-h-none w-full max-w-[42rem] border-l border-edge p-0",
   centred:
     "fixed left-1/2 right-auto top-[8vh] m-0 max-h-[84vh] w-[calc(100%-1.5rem)] max-w-[38rem] -translate-x-1/2 border border-edge p-0",
 } as const;

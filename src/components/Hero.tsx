@@ -23,7 +23,7 @@ export function Hero({ onOpenPalette, onOpenRoleFit }: Props) {
         </p>
       </div>
 
-      <div className="grid lg:grid-cols-[1.02fr_1fr]">
+      <div className="grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
         <div className="px-4 py-10 sm:px-6 sm:py-14">
           <h1 className="font-display text-[2.4rem] font-bold leading-[1.02] tracking-[-0.02em] sm:text-[3.5rem] lg:text-[4rem]">
             I build it, ship it and secure it.
@@ -70,9 +70,9 @@ export function Hero({ onOpenPalette, onOpenRoleFit }: Props) {
           </div>
         </div>
 
-        <div className="flex flex-col border-t border-edge px-4 py-10 sm:px-6 lg:border-l lg:border-t-0 lg:py-14">
+        <div className="flex flex-col border-t border-edge px-4 py-8 sm:px-6 lg:border-l lg:border-t-0 lg:py-10">
           <p className="field">Sheet 1: the noon workforce product</p>
-          <div className="mt-6 flex flex-1 items-center">
+          <div className="mt-5 flex flex-1 items-center justify-center">
             <SystemDrawing />
           </div>
         </div>

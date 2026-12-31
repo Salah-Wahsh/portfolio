@@ -8,9 +8,9 @@ Live at <https://salah-wahsh.github.io/portfolio/>.
 
 ## Stack
 
-React 18, TypeScript in strict mode, Vite 6, Tailwind CSS 3, Vitest. No UI library, no animation
-library, no 3D. Three self-hosted Latin-subset `woff2` fonts, so the page makes no third-party
-request on load.
+React 18, TypeScript in strict mode, Vite 6, Tailwind CSS 3, Vitest, and GSAP with ScrollTrigger for
+the drawing animations. No UI library, no 3D. Three self-hosted Latin-subset `woff2` fonts, so the
+page makes no third-party request on load.
 
 ```sh
 npm install
@@ -55,8 +55,13 @@ configured proxy is the only origin the page may call.
 One native `<dialog>` primitive backs the command palette and both drawers, so focus trapping, focus
 return and Escape come from the platform. `Cmd+K` and `Ctrl+K` open the palette, and a visible button
 does the same for touch. The home lab topology is DOM text, operable by keyboard, with a written text
-equivalent. `prefers-reduced-motion` is honoured. The layout holds at 360px with no horizontal
-scrolling.
+equivalent. The layout holds at 360px with no horizontal scrolling.
+
+Every drawing is rendered in its finished state and GSAP only replays it, so the page is complete
+before any animation runs. `src/lib/motion.ts` imports GSAP dynamically after first render, skips the
+import entirely under `prefers-reduced-motion`, reacts to that setting changing, and reverts every
+timeline and ScrollTrigger through `gsap.context` on unmount and on field-report tab changes. If the
+chunk fails to load, the page keeps its finished state.
 
 GitHub Pages cannot set response headers, so the Content Security Policy ships as a meta tag. The
 "Inspect security posture" drawer lists every control that actually exists in this repository, split
