@@ -82,7 +82,7 @@ export const evidence: Evidence[] = [
   {
     id: "noon-pipeline-security",
     claim:
-      "Wired baseline-aware dependency audits, gitleaks secret scanning on pull requests and Cloud Secret Manager into CI, and authored 323 pytest test functions across 23 API test modules.",
+      "Wired baseline-aware dependency audits, gitleaks secret scanning on pull requests and Cloud Secret Manager into CI, and added automated API tests with pytest.",
     context: "noon, CI/CD and test ownership",
   },
   {
@@ -273,9 +273,8 @@ export const work: WorkEntry[] = [
       },
       {
         label: "Authorization",
-        before: "An API checked access on its own terms.",
         after:
-          "An existing central policy service integrated into it, mapping 28 permissions for an existing four-role policy, with allowed, denied and unresolved modelled separately during a partial outage.",
+          "An existing central policy service integrated into an API, mapping 28 permissions for an existing four-role policy, with allowed, denied and unresolved modelled separately during a partial outage.",
         evidenceId: "noon-rbac",
       },
       {
@@ -546,7 +545,7 @@ export const rolePresets: RolePreset[] = [
     title: "Mission brief: Forward Deployed Engineer",
     brief: [
       "Forward deployed is how I position myself. The closest match in my record is the noon work: a bilingual workforce product for operations staff who use it in Arabic and English, built with other engineers across a React Native app, a FastAPI backend and two Next.js portals, with 11 Android release versions prepared.",
-      "The other half of the job is diagnosis inside a system that is already running. A warm Android staging build at 8m39s, a logout that a late callback could undo, an API checking access on its own terms. Parallelising the build took it to 5m15s, the restore path now rechecks the live session, and an existing central policy service now answers 28 permissions for that API.",
+      "The other half of the job is the work inside a system that is already running. Parallelising the Android staging build took identical-source runs from 8m39s cold to 5m15s warm, shared sign-in reached 3 more Android apps behind a signature-protected provider with the restore path rechecking the live session, and an existing central policy service now answers 28 permissions for an API.",
       "Explaining a technical system to people who did not build it was weekly work for me. I taught Ethical Hacking and Penetration Testing to 4th years, Software Security to 3rd years and Problem Solving to 1st years, and I authored and delivered a 7-session cybersecurity track for GDSC AASTMT-Cairo.",
     ],
     evidenceIds: ["noon-workforce-app", "noon-build-time", "noon-android-sso", "noon-rbac", "teaching-span", "siware-offline-llm"],
@@ -569,7 +568,7 @@ export const rolePresets: RolePreset[] = [
     brief: [
       "Two sides that rarely sit in one person: shipping the application, and teaching how applications break. On the teaching side I ran 4th-year Ethical Hacking and Penetration Testing labs, published 8 of them as an open lab portal, and wrote 11 Software Security lab sections.",
       "On the engineering side the work is authorization and identity in production. An existing central policy service integrated into an API over 28 permissions and a four-role policy, with allowed, denied and unresolved kept apart during a partial outage. On mobile, shared Android sign-in extended to 3 peer apps behind a signature-protected provider, logout guarded against delayed restore callbacks, and sensitive screens gated against capture.",
-      "Pipeline security is part of the same job. I wired baseline-aware dependency audits, gitleaks secret scanning and Cloud Secret Manager into CI, and authored 323 pytest test functions across 23 API test modules.",
+      "Pipeline security is part of the same job. I wired baseline-aware dependency audits, gitleaks secret scanning and Cloud Secret Manager into CI, and added automated API tests with pytest.",
     ],
     evidenceIds: ["noon-rbac", "noon-android-sso", "noon-pipeline-security", "eh-aast-portal", "eh-aast-labs", "sws-curriculum", "nbe"],
   },

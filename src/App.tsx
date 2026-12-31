@@ -69,7 +69,7 @@ export default function App() {
           title="Teaching"
           tone="white"
           figure={`${teaching.labs.length} published labs`}
-          lede="I taught security the way I wish it had been taught to me: in a browser, against something that actually breaks."
+          lede="I taught security hands-on: in a browser, against something that actually breaks."
         >
           <Teaching />
         </Section>
