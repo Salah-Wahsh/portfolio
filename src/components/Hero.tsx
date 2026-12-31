@@ -8,7 +8,7 @@ type Props = { onOpenPalette: () => void; onOpenRoleFit: () => void };
 const titleBlock = [
   { field: "Drawn by", value: profile.name, detail: "Forward Deployed Engineer" },
   { field: "Now", value: profile.roles[0].title, detail: `${profile.roles[0].org}, full time` },
-  { field: "Also", value: profile.roles[1].title, detail: `${profile.roles[1].org}, part time` },
+  { field: "Taught", value: profile.roles[1].title, detail: `${profile.roles[1].org}, ${profile.roles[1].period}` },
   { field: "Based in", value: profile.location, detail: "Remote or relocating" },
 ];
 

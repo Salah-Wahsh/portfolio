@@ -348,3 +348,38 @@ export function DimensionLines({ metric }: { metric: Metric }) {
     </div>
   );
 }
+
+const CLOSING_LABEL =
+  "Drawing: the last sheet of a stack, signed Salah Wahsh over a signature rule, with its title block reading End of set.";
+
+export function ClosingSheet() {
+  const scope = useDrawing<HTMLElement>(drawOnEnter);
+
+  return (
+    <figure ref={scope} className="m-0">
+      <svg {...svgProps} viewBox="0 0 364 232" className="w-full" aria-label={CLOSING_LABEL}>
+        <polyline points="26,10 356,10 356,58" pathLength={1} className="ink" opacity="0.4" />
+        <polyline points="18,18 348,18 348,66" pathLength={1} className="ink" opacity="0.65" />
+
+        <rect x="10" y="26" width="330" height="190" pathLength={1} className="ink" />
+        <line x1="10" y1="166" x2="340" y2="166" pathLength={1} className="ink" />
+        <line x1="214" y1="166" x2="214" y2="216" pathLength={1} className="ink" />
+        <line x1="30" y1="142" x2="194" y2="142" pathLength={1} className="ink" />
+
+        <g fill="currentColor" stroke="none" className="font-mono" fontSize="16">
+          <text x="30" y="197" opacity="0.8">
+            Signed
+          </text>
+          <text x="277" y="197" textAnchor="middle">
+            End of set
+          </text>
+        </g>
+
+        <text x="30" y="130" fill="currentColor" stroke="none" fontSize="30" fontWeight="600" className="font-display">
+          Salah Wahsh
+        </text>
+      </svg>
+      <figcaption className="note mt-3">Illustration: the closing sheet.</figcaption>
+    </figure>
+  );
+}

@@ -5,6 +5,7 @@ import {
   MIN_ATTENUATION_DB,
   attenuationDb,
   clampPercent,
+  copyText,
   headphoneLevel,
   signalRange,
   transferState,
@@ -109,5 +110,18 @@ describe("transferState", () => {
   it("clamps a step outside the sequence", () => {
     expect(transferState(-4, false)).toEqual(transferState(0, false));
     expect(transferState(9, false)).toEqual(transferState(3, false));
+  });
+});
+
+describe("copyText", () => {
+  it("reports success when the clipboard accepts the text", async () => {
+    const writes: string[] = [];
+    await expect(copyText("a@b.c", { writeText: async (text) => void writes.push(text) })).resolves.toBe(true);
+    expect(writes).toEqual(["a@b.c"]);
+  });
+
+  it("reports failure when the clipboard rejects or is unavailable", async () => {
+    await expect(copyText("a@b.c", { writeText: () => Promise.reject(new Error("denied")) })).resolves.toBe(false);
+    await expect(copyText("a@b.c", undefined as unknown as Pick<Clipboard, "writeText">)).resolves.toBe(false);
   });
 });

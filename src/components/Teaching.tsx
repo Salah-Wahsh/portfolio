@@ -68,7 +68,7 @@ export function Teaching() {
           <h3 className="font-display text-xl font-bold tracking-[-0.015em]">EH-AAST, the lab portal</h3>
           <p className="mt-4 max-w-2xl text-pretty text-[0.9375rem] leading-relaxed">
             Fourth years used to get their lab material as PDF handouts. I built an open-source web portal instead, with
-            guided labs, cheatsheets, tooling references and an HTTP request highlighter, and I keep it running.
+            guided labs, cheatsheets, tooling references and an HTTP request highlighter. It is still live.
           </p>
           <div className="mt-5 flex flex-wrap gap-2">
             <a className="btn btn-solid" href={profile.links.ehLab} target="_blank" rel="noreferrer noopener">

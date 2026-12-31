@@ -50,3 +50,15 @@ export const transferState = (step: number, unplugged: boolean): TransferState =
           : TRANSFER_STEPS[stage - 1] ?? "",
   };
 };
+
+export const copyText = async (
+  text: string,
+  clipboard: Pick<Clipboard, "writeText"> = navigator.clipboard,
+): Promise<boolean> => {
+  try {
+    await clipboard.writeText(text);
+    return true;
+  } catch {
+    return false;
+  }
+};

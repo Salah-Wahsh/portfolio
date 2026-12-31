@@ -33,10 +33,10 @@ export const profile = {
   positioning: "Forward Deployed Engineer",
   subPositioning: "Security-aware full-stack and mobile software engineer",
   headline:
-    "I build production web, mobile and backend systems where product speed meets reliability and security, and I teach Ethical Hacking and Software Security labs at AASTMT.",
+    "I build production web, mobile and backend systems where product speed meets reliability and security. I also taught Ethical Hacking and Software Security labs at AASTMT.",
   roles: [
     { title: "Software Development Engineer I", org: "noon", kind: "Full time" },
-    { title: "Cybersecurity Teaching Assistant", org: "AASTMT", kind: "Part time" },
+    { title: "Cybersecurity Teaching Assistant", org: "AASTMT", kind: "Part time", period: "Sep 2024 to Dec 2026" },
   ],
   location: "Cairo, Egypt (UTC+2)",
   status: "Open to global remote and EU/GCC relocation",
@@ -95,13 +95,13 @@ export const evidence: Evidence[] = [
     id: "storktech",
     claim:
       "Contributed to the Triple A platform across a React frontend, a NestJS backend and a shared TypeScript models package, including mobile app tour and offers features, event-driven backend architecture, JWT and third-party OAuth authentication and production observability.",
-    context: "STORKTECH, Full Stack Web Developer, Jun 2024 to Jul 2025, part time then full time from Feb 2025",
+    context: "STORKTECH, Full Stack Web Developer, Dec 2023 to Aug 2025, part time then full time from Feb 2025",
   },
   {
     id: "storktech-web",
     claim:
       "Delivered client and marketing web systems alongside the platform, working sprints in Jira and Confluence.",
-    context: "STORKTECH, Full Stack Web Developer, Jun 2024 to Jul 2025",
+    context: "STORKTECH, Full Stack Web Developer, Dec 2023 to Aug 2025",
   },
   {
     id: "siware-offline-llm",
@@ -118,13 +118,13 @@ export const evidence: Evidence[] = [
   {
     id: "teaching-span",
     claim:
-      "Teach practical undergraduate labs across three year levels: Ethical Hacking and Penetration Testing (4th year), Software Security (3rd year) and Problem Solving (1st year).",
-    context: "AASTMT, Teaching Assistant, Sep 2024 to present",
+      "Taught practical undergraduate labs across three year levels: Ethical Hacking and Penetration Testing (4th year), Software Security (3rd year) and Problem Solving (1st year).",
+    context: "AASTMT, Teaching Assistant, Sep 2024 to Dec 2026",
   },
   {
     id: "eh-aast-portal",
     claim:
-      "Built and maintain EH-AAST, an open-source interactive web lab portal for 4th-year Ethical Hacking and Penetration Testing (CCY4202), with guided labs, cheatsheets, tooling references and an HTTP request highlighter.",
+      "Built EH-AAST, an open-source interactive web lab portal for 4th-year Ethical Hacking and Penetration Testing (CCY4202), with guided labs, cheatsheets, tooling references and an HTTP request highlighter.",
     context: "AASTMT, Teaching Assistant",
   },
   {
@@ -298,7 +298,7 @@ export const work: WorkEntry[] = [
     id: "storktech",
     org: "STORKTECH",
     role: "Full Stack Web Developer, part time then full time from Feb 2025",
-    period: "Jun 2024 to Jul 2025",
+    period: "Dec 2023 to Aug 2025",
     summary:
       "The Triple A platform, built as a React frontend and a NestJS backend with a shared TypeScript models package between them, so both sides compile against the same contract. I contributed across all three, plus the client and marketing web systems beside them.",
     stack: ["TypeScript", "React", "NestJS", "Shared models package", "JWT and OAuth", "Jira"],
@@ -482,7 +482,7 @@ export const timeline = [
   {
     org: "AASTMT",
     role: "Teaching Assistant, Cybersecurity and Software Security labs",
-    period: "Sep 2024 to present",
+    period: "Sep 2024 to Dec 2026",
     kind: "Part time",
     place: "Cairo, Egypt",
     points: ["teaching-span"],
@@ -490,7 +490,7 @@ export const timeline = [
   {
     org: "STORKTECH",
     role: "Full Stack Web Developer",
-    period: "Jun 2024 to Jul 2025",
+    period: "Dec 2023 to Aug 2025",
     kind: "Part time, then full time from Feb 2025",
     place: "Cairo, Egypt",
     points: ["storktech"],
@@ -547,7 +547,7 @@ export const rolePresets: RolePreset[] = [
     brief: [
       "Forward deployed is how I position myself. The closest match in my record is the noon work: a bilingual workforce product for operations staff who use it in Arabic and English, built with other engineers across a React Native app, a FastAPI backend and two Next.js portals, with 11 Android release versions prepared.",
       "The other half of the job is diagnosis inside a system that is already running. A warm Android staging build at 8m39s, a logout that a late callback could undo, an API checking access on its own terms. Parallelising the build took it to 5m15s, the restore path now rechecks the live session, and an existing central policy service now answers 28 permissions for that API.",
-      "Explaining a technical system to people who did not build it is weekly work for me. I teach Ethical Hacking and Penetration Testing to 4th years, Software Security to 3rd years and Problem Solving to 1st years, and I authored and delivered a 7-session cybersecurity track for GDSC AASTMT-Cairo.",
+      "Explaining a technical system to people who did not build it was weekly work for me. I taught Ethical Hacking and Penetration Testing to 4th years, Software Security to 3rd years and Problem Solving to 1st years, and I authored and delivered a 7-session cybersecurity track for GDSC AASTMT-Cairo.",
     ],
     evidenceIds: ["noon-workforce-app", "noon-build-time", "noon-android-sso", "noon-rbac", "teaching-span", "siware-offline-llm"],
   },
@@ -557,7 +557,7 @@ export const rolePresets: RolePreset[] = [
     title: "Mission brief: Full-Stack and Mobile Software Engineer",
     brief: [
       "Front to back in one stack, in production: React Native and Expo on mobile, Next.js App Router with server-side rendering for the web portals, FastAPI and Python behind them, mostly in TypeScript. Eleven Android release versions prepared, not one launch.",
-      "Before noon I contributed to the Triple A platform at STORKTECH across a React frontend, a NestJS backend and the shared TypeScript models package between them, with event-driven services and JWT and OAuth authentication, from June 2024 to July 2025, part time at first and full time from February 2025.",
+      "Before noon I contributed to the Triple A platform at STORKTECH across a React frontend, a NestJS backend and the shared TypeScript models package between them, with event-driven services and JWT and OAuth authentication, from December 2023 to August 2025, part time at first and full time from February 2025.",
       "Earlier, as an intern at Si-Ware Systems, I built an offline-LLM analytics dashboard in Node.js, React and PostgreSQL. Outside work I write systems tools in Swift and Rust and run a 10-container Linux Docker home lab.",
     ],
     evidenceIds: ["noon-workforce-app", "noon-stack", "storktech", "siware-offline-llm", "mac-hdmi-fix", "noon-pipeline-security"],
@@ -567,7 +567,7 @@ export const rolePresets: RolePreset[] = [
     label: "AppSec SWE",
     title: "Mission brief: Application Security Engineer",
     brief: [
-      "Two sides that rarely sit in one person: shipping the application, and teaching how applications break. On the teaching side I run 4th-year Ethical Hacking and Penetration Testing labs, published 8 of them as an open lab portal, and wrote 11 Software Security lab sections.",
+      "Two sides that rarely sit in one person: shipping the application, and teaching how applications break. On the teaching side I ran 4th-year Ethical Hacking and Penetration Testing labs, published 8 of them as an open lab portal, and wrote 11 Software Security lab sections.",
       "On the engineering side the work is authorization and identity in production. An existing central policy service integrated into an API over 28 permissions and a four-role policy, with allowed, denied and unresolved kept apart during a partial outage. On mobile, shared Android sign-in extended to 3 peer apps behind a signature-protected provider, logout guarded against delayed restore callbacks, and sensitive screens gated against capture.",
       "Pipeline security is part of the same job. I wired baseline-aware dependency audits, gitleaks secret scanning and Cloud Secret Manager into CI, and authored 323 pytest test functions across 23 API test modules.",
     ],
@@ -579,7 +579,7 @@ export const rolePresets: RolePreset[] = [
     title: "Mission brief: M.Sc. Computer Science / Cybersecurity admissions",
     brief: [
       "Academic record first: a B.Sc. in Computer Science from AASTMT, Magna cum laude, GPA 3.75 of 4.0 across 144 credit hours, with coursework across the full mathematics, theory, systems and security spine of the degree. My graduation project was graded A+.",
-      "BloodShare paired tamper-resistant blockchain logging for blood-bank inventory with an ML regional demand forecast, and I built its web application and database layers. I also teach undergraduate labs across three year levels, including the 11 Software Security lab sections I wrote and the 8 published Ethical Hacking labs.",
+      "BloodShare paired tamper-resistant blockchain logging for blood-bank inventory with an ML regional demand forecast, and I built its web application and database layers. I also taught undergraduate labs across three year levels, including the 11 Software Security lab sections I wrote and the 8 published Ethical Hacking labs.",
       "Language and competition requirements are already met: TOEFL iBT 5.5 of 6.0, 110 of 120, CEFR C1, and 26th place in The 2020 AAST Collegiate Programming Contest (ICPC/ACPC).",
     ],
     evidenceIds: ["degree", "bloodshare", "teaching-span", "sws-curriculum", "eh-aast-labs", "ecpc", "gdsc"],

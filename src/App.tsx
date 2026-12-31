@@ -7,6 +7,7 @@ import { OpenSource } from "./components/OpenSource";
 import { Topology } from "./components/Topology";
 import { Timeline } from "./components/Timeline";
 import { Credentials } from "./components/Credentials";
+import { Contact } from "./components/Contact";
 import { CommandPalette } from "./components/CommandPalette";
 import { buildCommands } from "./lib/commands";
 import { RoleFitDrawer } from "./components/RoleFitDrawer";
@@ -68,7 +69,7 @@ export default function App() {
           title="Teaching"
           tone="white"
           figure={`${teaching.labs.length} published labs`}
-          lede="I teach security the way I wish it had been taught to me: in a browser, against something that actually breaks."
+          lede="I taught security the way I wish it had been taught to me: in a browser, against something that actually breaks."
         >
           <Teaching />
         </Section>
@@ -118,7 +119,7 @@ export default function App() {
           title="Capabilities"
           tone="white"
           figure={`${skills.length} groups`}
-          lede="The stack I work in, and the security ground I teach and build on."
+          lede="The stack I work in, and the security ground underneath it."
         >
           <dl className="grid gap-px border border-edge bg-edge sm:grid-cols-2">
             {skills.map((group) => (
@@ -134,6 +135,16 @@ export default function App() {
               </div>
             ))}
           </dl>
+        </Section>
+
+        <Section
+          id="contact"
+          title="Let's talk"
+          tone="blue"
+          figure="Last sheet"
+          lede="I'm open to remote roles, or relocation to Europe or the Gulf. Email is the fastest way to reach me."
+        >
+          <Contact />
         </Section>
       </main>
 

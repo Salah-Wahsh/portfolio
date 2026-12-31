@@ -24,6 +24,7 @@ export const buildCommands = (actions: {
   { id: "go-homelab", label: "Go to the home lab", group: "Navigate", run: () => actions.goTo("home-lab") },
   { id: "go-experience", label: "Go to the experience timeline", group: "Navigate", run: () => actions.goTo("experience") },
   { id: "go-credentials", label: "Go to credentials", group: "Navigate", run: () => actions.goTo("credentials") },
+  { id: "go-contact", label: "Go to contact", group: "Navigate", run: () => actions.goTo("contact") },
   ...cvs.map((cv) => ({
     id: `cv-${cv.id}`,
     label: `Download the ${cv.label}`,
