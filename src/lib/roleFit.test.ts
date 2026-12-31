@@ -31,6 +31,12 @@ describe("matchJobDescription", () => {
     expect(result.unmatched.map((item) => item.term)).toEqual(["On-site or customer-site deployment engagements"]);
   });
 
+  it("does not call a forward deployed role a gap unless it asks for on-site work", () => {
+    const result = matchJobDescription("Forward Deployed Engineer working in Python and FastAPI.");
+    expect(result.unmatched).toHaveLength(0);
+    expect(result.matched.map((match) => match.term)).toEqual(expect.arrayContaining(["Python", "FastAPI"]));
+  });
+
   it("never scores: it only ever returns matches and gaps", () => {
     const result = matchJobDescription("React, Terraform");
     expect(Object.keys(result).sort()).toEqual(["matched", "recognisedNothing", "truncated", "unmatched"]);

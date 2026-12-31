@@ -1,78 +1,92 @@
 import { cvs, profile } from "../facts";
+import { SystemDrawing } from "./Drawings";
 
 const base = import.meta.env.BASE_URL;
 
 type Props = { onOpenPalette: () => void; onOpenRoleFit: () => void };
 
+const titleBlock = [
+  { field: "Drawn by", value: profile.name, detail: "Forward Deployed Engineer" },
+  { field: "Now", value: profile.roles[0].title, detail: `${profile.roles[0].org}, full time` },
+  { field: "Also", value: profile.roles[1].title, detail: `${profile.roles[1].org}, part time` },
+  { field: "Based in", value: profile.location, detail: "Remote or relocating" },
+];
+
 export function Hero({ onOpenPalette, onOpenRoleFit }: Props) {
   return (
-    <header className="mx-auto max-w-dossier px-4 pb-14 pt-10 sm:px-6 sm:pb-20 sm:pt-14">
-      <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-        <p className="label">Field dossier / {new Date().getUTCFullYear()}</p>
-        <p className="inline-flex items-center gap-2 font-mono text-[0.6875rem] uppercase tracking-[0.1em] text-accent">
-          <span aria-hidden="true" className="mt-[0.3rem] h-1.5 w-1.5 shrink-0 self-start rounded-full bg-accent" />
+    <header className="sheet-blue border border-edge">
+      <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-b border-edge px-4 py-3 sm:px-6">
+        <p className="font-mono text-xs tracking-[0.06em] text-fg">{profile.name}</p>
+        <p className="flex items-center gap-2 font-mono text-xs text-dim">
+          <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 bg-fg" />
           {profile.status}
         </p>
       </div>
 
-      <h1 className="mt-6 text-balance text-[2rem] font-semibold leading-[1.1] tracking-tight sm:text-5xl">
-        {profile.name}
-      </h1>
-      <p className="mt-3 text-balance text-lg font-medium text-accent sm:text-xl">{profile.positioning}</p>
-      <p className="mt-1 text-pretty text-base text-muted sm:text-lg">{profile.subPositioning}</p>
+      <div className="grid lg:grid-cols-[1.02fr_1fr]">
+        <div className="px-4 py-10 sm:px-6 sm:py-14">
+          <h1 className="font-display text-[2.4rem] font-bold leading-[1.02] tracking-[-0.02em] sm:text-[3.5rem] lg:text-[4rem]">
+            I build it, ship it and secure it.
+          </h1>
 
-      <p className="mt-6 max-w-2xl text-pretty text-[0.9375rem] leading-relaxed text-ink sm:text-base">
-        {profile.headline}
-      </p>
+          <p className="mt-5 font-mono text-sm leading-relaxed text-dim">
+            {profile.positioning}. {profile.subPositioning}.
+          </p>
 
-      <dl className="mt-8 grid gap-px border border-rule bg-rule sm:grid-cols-3">
-        {profile.roles.map((role) => (
-          <div key={role.org} className="bg-card p-4">
-            <dt className="label">{role.kind}</dt>
-            <dd className="mt-2 text-sm font-medium leading-snug">{role.title}</dd>
-            <dd className="mt-1 font-mono text-xs text-accent">{role.org}</dd>
+          <p className="mt-6 max-w-xl text-pretty text-[0.9375rem] leading-relaxed text-fg sm:text-base">
+            {profile.headline}
+          </p>
+
+          <div className="mt-8 flex flex-wrap items-center gap-2">
+            <button type="button" onClick={onOpenRoleFit} className="btn btn-solid">
+              See how I fit your role
+            </button>
+            <button type="button" onClick={onOpenPalette} className="btn">
+              Commands
+              <kbd className="border border-edge px-1 py-0.5 font-mono text-[0.625rem]">Cmd K</kbd>
+            </button>
           </div>
-        ))}
-        <div className="bg-card p-4">
-          <dt className="label">Based in</dt>
-          <dd className="mt-2 text-sm font-medium leading-snug">{profile.location}</dd>
-          <dd className="mt-1 font-mono text-xs text-muted">Remote or relocating</dd>
-        </div>
-      </dl>
 
-      <div className="mt-8 flex flex-col gap-3">
-        <div className="flex flex-wrap items-center gap-2">
-          <button type="button" onClick={onOpenRoleFit} className="btn btn-accent">
-            Role-fit brief
-          </button>
-          <button type="button" onClick={onOpenPalette} className="btn">
-            Command palette
-            <kbd className="font-mono text-[0.625rem]">Cmd K</kbd>
-          </button>
-        </div>
+          <div className="mt-6 flex flex-wrap items-center gap-2">
+            <span className="field mr-1">CV</span>
+            {cvs.map((cv) => (
+              <a key={cv.id} href={`${base}cv/${cv.file}`} download className="btn">
+                {cv.label}
+              </a>
+            ))}
+          </div>
 
-        <div className="flex flex-wrap items-center gap-2">
-          <span className="label mr-1">CV</span>
-          {cvs.map((cv) => (
-            <a key={cv.id} href={`${base}cv/${cv.file}`} download className="btn">
-              {cv.label}
+          <div className="mt-3 flex flex-wrap items-center gap-2">
+            <span className="field mr-1">Contact</span>
+            <a href={profile.links.github} className="btn" rel="noreferrer noopener" target="_blank">
+              GitHub
             </a>
-          ))}
+            <a href={profile.links.linkedin} className="btn" rel="noreferrer noopener" target="_blank">
+              LinkedIn
+            </a>
+            <a href={`mailto:${profile.links.email}`} className="btn">
+              Email
+            </a>
+          </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
-          <span className="label mr-1">Contact</span>
-          <a href={profile.links.github} className="btn" rel="noreferrer noopener" target="_blank">
-            GitHub
-          </a>
-          <a href={profile.links.linkedin} className="btn" rel="noreferrer noopener" target="_blank">
-            LinkedIn
-          </a>
-          <a href={`mailto:${profile.links.email}`} className="btn">
-            Email
-          </a>
+        <div className="flex flex-col border-t border-edge px-4 py-10 sm:px-6 lg:border-l lg:border-t-0 lg:py-14">
+          <p className="field">Sheet 1: the noon workforce product</p>
+          <div className="mt-6 flex flex-1 items-center">
+            <SystemDrawing />
+          </div>
         </div>
       </div>
+
+      <dl className="grid gap-px border-t border-edge bg-edge sm:grid-cols-2 lg:grid-cols-4">
+        {titleBlock.map((cell) => (
+          <div key={cell.field} className="bg-blueprint px-4 py-4 sm:px-6">
+            <dt className="field">{cell.field}</dt>
+            <dd className="mt-2 text-sm font-medium leading-snug">{cell.value}</dd>
+            <dd className="mt-1 font-mono text-xs text-dim">{cell.detail}</dd>
+          </div>
+        ))}
+      </dl>
     </header>
   );
 }

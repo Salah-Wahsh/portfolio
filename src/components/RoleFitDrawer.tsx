@@ -21,9 +21,9 @@ function EvidenceList({ items }: { items: readonly Evidence[] }) {
   return (
     <ul className="space-y-3">
       {items.map((item) => (
-        <li key={item.id} className="border border-rule bg-card p-3">
-          <p className="text-sm leading-relaxed text-ink">{item.claim}</p>
-          <p className="label mt-2 normal-case tracking-normal">{item.context}</p>
+        <li key={item.id} className="border border-edge bg-sheet p-3">
+          <p className="text-sm leading-relaxed text-fg">{item.claim}</p>
+          <p className="field mt-2 normal-case tracking-normal">{item.context}</p>
         </li>
       ))}
     </ul>
@@ -32,12 +32,12 @@ function EvidenceList({ items }: { items: readonly Evidence[] }) {
 
 function UnmatchedList({ items, title }: { items: readonly string[]; title: string }) {
   return (
-    <section className="border border-rule bg-card p-4">
-      <h3 className="label">{title}</h3>
+    <section className="border border-edge bg-sheet p-4">
+      <h3 className="field">{title}</h3>
       <ul className="mt-3 space-y-2">
         {items.map((item) => (
-          <li key={item} className="flex gap-3 text-sm leading-relaxed text-muted">
-            <span aria-hidden="true" className="mt-[0.45rem] h-px w-3 shrink-0 bg-rule" />
+          <li key={item} className="flex gap-3 text-sm leading-relaxed text-dim">
+            <span aria-hidden="true" className="mt-[0.45rem] h-px w-3 shrink-0 bg-edge" />
             <span className="text-pretty">{item}</span>
           </li>
         ))}
@@ -89,22 +89,22 @@ export function RoleFitDrawer({ open, onClose }: { open: boolean; onClose: () =>
     >
       <div className="flex flex-col gap-6">
         <section
-          className="border border-rule bg-card p-4"
+          className="border border-edge bg-sheet p-4"
           aria-label="How this brief is written"
         >
-          <p className="label">Mode / {activeMode}</p>
-          <p className="mt-3 text-sm leading-relaxed text-muted">
+          <p className="field">Mode / {activeMode}</p>
+          <p className="mt-3 text-sm leading-relaxed text-dim">
             {proxyConfigured
               ? "A small proxy of mine writes the brief from a fixed set of facts held on the server. What it returns is checked before it is shown, and anything that fails the check falls back to the brief I wrote by hand."
               : "This runs entirely in your browser. Each preset returns a brief I wrote by hand, and a pasted job description is compared against my skills and the work behind them by plain word matching. The text you paste never leaves the page."}
           </p>
-          <p className="mt-2 text-sm leading-relaxed text-muted">
+          <p className="mt-2 text-sm leading-relaxed text-dim">
             There is no fit score or percentage. Every match is shown with the work it rests on.
           </p>
         </section>
 
         <section aria-label="Preset roles">
-          <h3 className="label">Preset roles</h3>
+          <h3 className="field">Preset roles</h3>
           <div className="mt-3 flex flex-wrap gap-2">
             {rolePresets.map((preset) => {
               const selected = outcome?.kind === "preset" && outcome.preset.id === preset.id;
@@ -118,7 +118,7 @@ export function RoleFitDrawer({ open, onClose }: { open: boolean; onClose: () =>
                     setJobText("");
                     void submit(preset, "");
                   }}
-                  className={`btn ${selected ? "btn-accent" : ""}`}
+                  className={`btn ${selected ? "btn-solid" : ""}`}
                 >
                   {preset.label}
                 </button>
@@ -128,7 +128,7 @@ export function RoleFitDrawer({ open, onClose }: { open: boolean; onClose: () =>
         </section>
 
         <section aria-label="Paste a job description">
-          <label htmlFor={textareaId} className="label">
+          <label htmlFor={textareaId} className="field">
             Paste a job description
           </label>
           <textarea
@@ -139,15 +139,15 @@ export function RoleFitDrawer({ open, onClose }: { open: boolean; onClose: () =>
             spellCheck={false}
             placeholder="Paste the requirements section. Matching happens on the words in it."
             onChange={(event) => setJobText(event.target.value)}
-            className="mt-2 w-full resize-y border border-rule bg-card p-3 font-mono text-xs leading-relaxed text-ink placeholder:text-faint"
+            className="mt-2 w-full resize-y border border-edge bg-sheet p-3 font-mono text-xs leading-relaxed text-fg placeholder:text-dim"
           />
           <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
-            <p className="label normal-case tracking-normal">
+            <p className="field normal-case tracking-normal">
               {jobText.length} of {MAX_JOB_CHARS} characters
             </p>
             <button
               type="button"
-              className="btn btn-accent"
+              className="btn btn-solid"
               disabled={pending || jobText.trim().length === 0}
               onClick={() => void submit(null, jobText)}
             >
@@ -158,31 +158,31 @@ export function RoleFitDrawer({ open, onClose }: { open: boolean; onClose: () =>
 
         <div aria-live="polite" className="flex flex-col gap-6">
           {notice ? (
-            <p className="border border-accent bg-accent-soft p-3 text-sm leading-relaxed text-ink">{notice}</p>
+            <p className="border border-edge bg-sheet p-3 text-sm leading-relaxed text-fg">{notice}</p>
           ) : null}
 
           {outcome?.kind === "preset" ? (
             <section aria-label={outcome.preset.title} className="flex flex-col gap-4">
-              <h3 className="text-base font-semibold">{outcome.preset.title}</h3>
+              <h3 className="font-display text-base font-semibold">{outcome.preset.title}</h3>
               {outcome.preset.brief.map((paragraph) => (
-                <p key={paragraph.slice(0, 40)} className="text-pretty text-sm leading-relaxed text-ink">
+                <p key={paragraph.slice(0, 40)} className="text-pretty text-sm leading-relaxed text-fg">
                   {paragraph}
                 </p>
               ))}
-              <h4 className="label">The work behind it</h4>
+              <h4 className="field">The work behind it</h4>
               <EvidenceList items={outcome.evidence} />
             </section>
           ) : null}
 
           {outcome?.kind === "remote" ? (
             <section aria-label="Generated brief" className="flex flex-col gap-4">
-              <h3 className="text-base font-semibold">Generated brief</h3>
+              <h3 className="font-display text-base font-semibold">Generated brief</h3>
               {outcome.brief.brief.map((paragraph) => (
-                <p key={paragraph.slice(0, 40)} className="text-pretty text-sm leading-relaxed text-ink">
+                <p key={paragraph.slice(0, 40)} className="text-pretty text-sm leading-relaxed text-fg">
                   {paragraph}
                 </p>
               ))}
-              <h4 className="label">The work it cited</h4>
+              <h4 className="field">The work it cited</h4>
               <EvidenceList items={outcome.brief.evidence} />
               {outcome.compared && outcome.brief.unmatched.length > 0 ? (
                 <UnmatchedList items={outcome.brief.unmatched} title="Asked for in that description, and not in my record" />
@@ -192,19 +192,19 @@ export function RoleFitDrawer({ open, onClose }: { open: boolean; onClose: () =>
 
           {outcome?.kind === "job" ? (
             <section aria-label="Match result" className="flex flex-col gap-4">
-              <h3 className="text-base font-semibold">
+              <h3 className="font-display text-base font-semibold">
                 {outcome.match.matched.length} matched {outcome.match.matched.length === 1 ? "requirement" : "requirements"}
                 {outcome.match.unmatched.length > 0 ? `, ${outcome.match.unmatched.length} unmatched` : ""}
               </h3>
 
               {outcome.match.truncated ? (
-                <p className="text-sm text-muted">
+                <p className="text-sm text-dim">
                   Only the first {MAX_JOB_CHARS} characters were matched. The rest was ignored.
                 </p>
               ) : null}
 
               {outcome.match.recognisedNothing ? (
-                <p className="text-sm leading-relaxed text-muted">
+                <p className="text-sm leading-relaxed text-dim">
                   Nothing in that text matched a term this comparison knows, in either direction. That usually means the
                   requirements are phrased in a vocabulary it does not carry, so read it as no result rather than a poor fit.
                 </p>
@@ -212,14 +212,14 @@ export function RoleFitDrawer({ open, onClose }: { open: boolean; onClose: () =>
 
               {groupMatches(outcome.match.matched).map(([group, matches]) => (
                 <div key={group}>
-                  <h4 className="label">{group}</h4>
+                  <h4 className="field">{group}</h4>
                   <div className="mt-2 space-y-3">
                     {matches.map((match) => (
-                      <div key={match.term} className="border border-rule bg-card p-3">
-                        <p className="font-mono text-xs font-medium text-accent">{match.term}</p>
+                      <div key={match.term} className="border border-edge bg-sheet p-3">
+                        <p className="font-mono text-xs font-medium text-fg">{match.term}</p>
                         <ul className="mt-2 space-y-2">
                           {match.evidence.map((item) => (
-                            <li key={item.id} className="text-sm leading-relaxed text-muted">
+                            <li key={item.id} className="text-sm leading-relaxed text-dim">
                               {item.claim}
                             </li>
                           ))}

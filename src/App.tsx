@@ -6,10 +6,11 @@ import { Topology } from "./components/Topology";
 import { Timeline } from "./components/Timeline";
 import { Credentials } from "./components/Credentials";
 import { CommandPalette } from "./components/CommandPalette";
+import { MemorySquares } from "./components/Drawings";
 import { buildCommands } from "./lib/commands";
 import { RoleFitDrawer } from "./components/RoleFitDrawer";
 import { SecurityDrawer } from "./components/SecurityDrawer";
-import { homelab, profile, skills } from "./facts";
+import { credentials, fieldReports, homelab, profile, skills, timeline } from "./facts";
 
 type Overlay = "palette" | "role-fit" | "security" | null;
 
@@ -40,21 +41,29 @@ export default function App() {
   );
 
   return (
-    <>
+    <div className="mx-auto flex max-w-sheet flex-col gap-3 p-3 sm:gap-4 sm:p-5">
       <a
         href="#field-reports"
-        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-10 focus:border focus:border-ink focus:bg-card focus:px-3 focus:py-2 focus:font-mono focus:text-xs"
+        className="sheet-white sr-only focus:not-sr-only focus:absolute focus:left-5 focus:top-5 focus:z-10 focus:border focus:border-edge focus:px-3 focus:py-2 focus:font-mono focus:text-xs"
       >
         Skip to the field reports
       </a>
 
       <Hero onOpenPalette={() => setOverlay("palette")} onOpenRoleFit={() => setOverlay("role-fit")} />
 
-      <main>
+      <section aria-labelledby="memory-title" className="sheet-blue border border-edge px-4 py-6 sm:px-6 sm:py-8">
+        <h2 id="memory-title" className="sr-only">
+          Detail drawing: import memory before and after streaming
+        </h2>
+        <MemorySquares />
+      </section>
+
+      <main className="flex flex-col gap-3 sm:gap-4">
         <Section
           id="field-reports"
-          index="01"
           title="Field reports"
+          tone="blue"
+          figure={`${fieldReports.length} sheets`}
           lede="Four pieces of work, each written as the state before and the state after. Where there is no measured starting point, the row shows what was delivered."
         >
           <FieldReports />
@@ -62,34 +71,48 @@ export default function App() {
 
         <Section
           id="infrastructure"
-          index="02"
           title="Self-hosted infrastructure"
-          lede={`A ${homelab.containerCount}-container Docker stack on one Linux host. Select a service to read what it does, or open the text equivalent of the diagram.`}
+          tone="blue"
+          figure={`${homelab.containerCount} containers`}
+          lede="A Docker stack on one Linux host. Select a service to read what it does, or open the text equivalent of the drawing."
         >
           <Topology />
         </Section>
 
         <Section
           id="experience"
-          index="03"
           title="Experience"
-          lede="Roles in order, with the specific claim behind each one rather than a duties list."
+          tone="white"
+          figure={`${timeline.length} roles`}
+          lede="Roles in order, with the specific work behind each one rather than a duties list."
         >
           <Timeline />
         </Section>
 
-        <Section id="credentials" index="04" title="Credentials" lede="Degree, contest, certifications and the leadership record, as issued.">
+        <Section
+          id="credentials"
+          title="Credentials"
+          tone="white"
+          figure={`${credentials.length} entries`}
+          lede="Degree, contest, certifications and the leadership record, as issued."
+        >
           <Credentials />
         </Section>
 
-        <Section id="capabilities" index="05" title="Capabilities" lede="The stack I work in, and the security ground I teach and build on.">
-          <dl className="grid gap-px border border-rule bg-rule sm:grid-cols-2">
+        <Section
+          id="capabilities"
+          title="Capabilities"
+          tone="white"
+          figure={`${skills.length} groups`}
+          lede="The stack I work in, and the security ground I teach and build on."
+        >
+          <dl className="grid gap-px border border-edge bg-edge sm:grid-cols-2">
             {skills.map((group) => (
-              <div key={group.group} className="bg-card p-4 last:col-span-full">
-                <dt className="label">{group.group}</dt>
+              <div key={group.group} className="bg-sheet p-4 last:col-span-full">
+                <dt className="font-display text-base font-semibold">{group.group}</dt>
                 <dd className="mt-3 flex flex-wrap gap-1.5">
                   {group.items.map((item) => (
-                    <span key={item} className="border border-rule px-2 py-1 font-mono text-[0.6875rem] text-muted">
+                    <span key={item} className="border border-edge px-2 py-1 font-mono text-[0.6875rem] text-dim">
                       {item}
                     </span>
                   ))}
@@ -100,30 +123,28 @@ export default function App() {
         </Section>
       </main>
 
-      <footer className="border-t border-rule">
-        <div className="mx-auto flex max-w-dossier flex-col gap-4 px-4 py-10 sm:flex-row sm:items-center sm:justify-between sm:px-6">
-          <div>
-            <p className="font-mono text-xs text-muted">
-              {profile.name} / {profile.location}
-            </p>
-            <p className="mt-1 font-mono text-xs text-faint">
-              Built with React, Vite and Tailwind. No analytics, no cookies, no third-party requests on load.
-            </p>
-          </div>
-          <div className="flex flex-wrap gap-2">
-            <button type="button" className="btn" onClick={() => setOverlay("security")}>
-              Inspect security posture
-            </button>
-            <button type="button" className="btn" onClick={() => setOverlay("palette")}>
-              Commands
-            </button>
-          </div>
+      <footer className="sheet-blue flex flex-col gap-4 border border-edge px-4 py-6 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+        <div>
+          <p className="font-mono text-xs text-fg">
+            {profile.name} / {profile.location}
+          </p>
+          <p className="note mt-1">
+            Built with React, Vite and Tailwind. No analytics, no cookies, no third-party requests on load.
+          </p>
+        </div>
+        <div className="flex flex-wrap gap-2">
+          <button type="button" className="btn" onClick={() => setOverlay("security")}>
+            Inspect security posture
+          </button>
+          <button type="button" className="btn" onClick={() => setOverlay("palette")}>
+            Commands
+          </button>
         </div>
       </footer>
 
       <CommandPalette open={overlay === "palette"} onClose={() => close("palette")} commands={commands} />
       <RoleFitDrawer open={overlay === "role-fit"} onClose={() => close("role-fit")} />
       <SecurityDrawer open={overlay === "security"} onClose={() => close("security")} />
-    </>
+    </div>
   );
 }

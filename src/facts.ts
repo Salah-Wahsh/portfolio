@@ -402,7 +402,7 @@ export const homelab: {
 } = {
   containerCount: 10,
   caption:
-    "Selected services from a 10-container Docker stack on one Linux host, grouped by what they do. Caddy is the entry layer. No per-service connection is drawn, because the stack notes describe roles rather than routes.",
+    "Selected services from a 10-container Docker stack on one Linux host, grouped by what they do. Caddy is the entry layer. No per-service route is drawn.",
   entryId: "caddy",
   groups: [
     {
@@ -505,8 +505,8 @@ export const rolePresets: RolePreset[] = [
     label: "Forward Deployed Engineer",
     title: "Mission brief: Forward Deployed Engineer",
     brief: [
-      "Forward deployed is how I position myself, not a title I have held. The closest match in my record is the noon work: a workforce app that did not exist, an 8-week window set by a SaaS exit, and an Arabic and English product that had to serve operations staff rather than a demo audience. I built the mobile app, the FastAPI backend and both Next.js portals, and shipped it across 11 releases.",
-      "The other half of the job is diagnosis inside a system that is already running. A 200k-row import holding 6 GB, a warm Android build taking about 10 minutes, and a JWT audience mismatch at an identity provider are not features. I found each one in a live system and closed it at the root: streaming took the import under 80 MB, profiling and caching took the build to about 5 minutes, and the audience mismatch was resolved at the provider.",
+      "Forward deployed is how I position myself. The closest match in my record is the noon work: a workforce app that did not exist, an 8-week window set by a SaaS exit, and an Arabic and English product that had to serve operations staff in their own language. I built the mobile app, the FastAPI backend and both Next.js portals, and shipped it across 11 releases.",
+      "The other half of the job is diagnosis inside a system that is already running. A 200k-row import holding 6 GB, a warm Android build taking about 10 minutes, and a JWT audience mismatch at an identity provider are not features. Streaming took the import under 80 MB, profiling and caching took the build to about 5 minutes, and the audience mismatch was resolved at the identity provider.",
       "Explaining a technical system to people who did not build it is weekly work for me. I teach Ethical Hacking and Penetration Testing to 4th years, Software Security to 3rd years and Problem Solving to 1st years, and I authored and delivered a 7-session cybersecurity track for GDSC AASTMT-Cairo.",
     ],
     evidenceIds: ["noon-saas-exit", "noon-import-memory", "noon-build-time", "noon-android-sso", "teaching-span", "siware-offline-llm"],
@@ -517,7 +517,7 @@ export const rolePresets: RolePreset[] = [
     title: "Mission brief: Full-Stack and Mobile Software Engineer",
     brief: [
       "Front to back in one stack, in production: React Native and Expo on mobile, Next.js App Router with server-side rendering for the web portals, FastAPI and Python behind them, mostly in TypeScript. Eleven releases, not one launch.",
-      "The backend work is the part that is easy to overclaim and hard to fake. I streamed a 200k-row import from 6 GB down to under 80 MB, and moved exports onto an async queue worker with signed-URL downloads, 5.7x faster. Both are measured changes to a live pipeline.",
+      "On the backend I streamed a 200k-row import from 6 GB down to under 80 MB, and moved exports onto an async queue worker with signed-URL downloads, 5.7x faster.",
       "Before noon I delivered the Triple A platform and client web systems at STORKTECH in React and NestJS, with event-driven services and JWT and OAuth authentication, from June 2024 to July 2025. Earlier, as an intern at Si-Ware Systems, I built an offline-LLM analytics dashboard in Node.js, React and PostgreSQL.",
     ],
     evidenceIds: ["noon-saas-exit", "noon-import-memory", "noon-export-queue", "storktech", "siware-offline-llm", "noon-pipeline-security"],
@@ -527,7 +527,7 @@ export const rolePresets: RolePreset[] = [
     label: "AppSec SWE",
     title: "Mission brief: Application Security Engineer",
     brief: [
-      "Two sides that rarely sit in one person: shipping the application, and teaching how applications break. On the teaching side I run 4th-year Ethical Hacking and Penetration Testing labs and wrote 11 Software Security lab sections, so the OWASP material gets explained and defended weekly rather than revised before an interview.",
+      "Two sides that rarely sit in one person: shipping the application, and teaching how applications break. On the teaching side I run 4th-year Ethical Hacking and Penetration Testing labs and wrote 11 Software Security lab sections, covering the OWASP material every week.",
       "On the engineering side the work is authorization and identity in production. One central policy-based access control service across services and portals, 27 permissions and 3 roles, route-level guards and tenant isolation. On mobile, certificate validation and server-side session checks on a cross-app Android SSO handoff, a JWT audience mismatch resolved at the identity provider, and QR sign-in and screen-capture blocking added.",
       "Pipeline security is part of the same job. I put automated dependency scanning, gitleaks secret scanning and Cloud Secret Manager into Cloud Build, and kept 2,400+ automated tests alive across Jest, Playwright and pytest.",
     ],
@@ -539,7 +539,7 @@ export const rolePresets: RolePreset[] = [
     title: "Mission brief: M.Sc. Computer Science / Cybersecurity admissions",
     brief: [
       "Academic record first: a B.Sc. in Computer Science from AASTMT, Magna cum laude, GPA 3.75 of 4.0 across 144 credit hours, with coursework across the full mathematics, theory, systems and security spine of the degree. My graduation project was graded A+.",
-      "Research-adjacent and teaching-adjacent signals both exist. BloodShare paired tamper-resistant blockchain logging for blood-bank inventory with an ML regional demand forecast, and I built its web application and database layers. I also teach undergraduate labs across three year levels, including the 11 Software Security lab sections I wrote.",
+      "BloodShare paired tamper-resistant blockchain logging for blood-bank inventory with an ML regional demand forecast, and I built its web application and database layers. I also teach undergraduate labs across three year levels, including the 11 Software Security lab sections I wrote.",
       "Language and competition requirements are already met: TOEFL iBT 5.5 of 6.0, 110 of 120, CEFR C1, and 26th place in The 2020 AAST Collegiate Programming Contest (ICPC/ACPC).",
     ],
     evidenceIds: ["degree", "bloodshare", "teaching-span", "sws-curriculum", "ecpc", "gdsc"],

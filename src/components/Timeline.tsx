@@ -3,23 +3,23 @@ import { evidenceFor } from "../lib/roleFit";
 
 export function Timeline() {
   return (
-    <ol className="border border-rule bg-card">
+    <ol className="border border-edge">
       {timeline.map((entry) => (
-        <li key={`${entry.org}-${entry.period}`} className="border-b border-rule last:border-b-0">
-          <div className="grid gap-4 p-4 sm:grid-cols-[14rem_1fr] sm:gap-6 sm:p-5">
+        <li key={`${entry.org}-${entry.period}`} className="border-b border-edge last:border-b-0">
+          <div className="grid gap-4 p-4 sm:grid-cols-[14rem_1fr] sm:gap-8 sm:p-6">
             <div>
-              <p className="font-mono text-xs text-accent">{entry.period}</p>
-              <p className="mt-2 text-base font-semibold leading-tight">{entry.org}</p>
-              <p className="label mt-2">
+              <p className="font-mono text-xs text-dim">{entry.period}</p>
+              <p className="mt-2 font-display text-lg font-bold tracking-[-0.01em]">{entry.org}</p>
+              <p className="field mt-2">
                 {entry.kind} / {entry.place}
               </p>
             </div>
-            <div className="sm:border-l sm:border-rule sm:pl-6">
-              <p className="text-sm font-medium text-ink">{entry.role}</p>
+            <div className="sm:border-l sm:border-edge sm:pl-8">
+              <p className="text-sm font-medium text-fg">{entry.role}</p>
               <ul className="mt-3 space-y-2">
                 {evidenceFor(entry.points).map((item) => (
-                  <li key={item.id} className="flex gap-3 text-sm leading-relaxed text-muted">
-                    <span aria-hidden="true" className="mt-[0.45rem] h-px w-3 shrink-0 bg-rule" />
+                  <li key={item.id} className="flex gap-3 text-sm leading-relaxed text-dim">
+                    <span aria-hidden="true" className="mt-[0.55rem] h-px w-3 shrink-0 bg-edge" />
                     <span className="text-pretty">{item.claim}</span>
                   </li>
                 ))}

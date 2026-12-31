@@ -5,20 +5,21 @@ export default {
   theme: {
     extend: {
       colors: {
-        paper: "#f6f7f8",
-        card: "#ffffff",
-        ink: "#15181d",
-        muted: "#5a6069",
-        faint: "#666c76",
-        rule: "#dde0e4",
-        accent: "#0f4fd8",
-        "accent-soft": "#eaf0fd",
+        // Resolved per sheet tone by the .sheet-blue / .sheet-white classes in index.css.
+        fg: "var(--fg)",
+        dim: "var(--dim)",
+        edge: "var(--edge)",
+        sheet: "var(--sheet)",
+        ground: "#072034",
+        blueprint: "#0d355c",
+        accent: "#f5a524",
       },
       fontFamily: {
+        display: ['"Schibsted Grotesk"', '"Inter"', "system-ui", "sans-serif"],
         sans: ['"Inter"', "system-ui", "sans-serif"],
         mono: ['"JetBrains Mono"', "ui-monospace", "monospace"],
       },
-      maxWidth: { dossier: "68rem" },
+      maxWidth: { sheet: "74rem" },
     },
   },
   plugins: [],

@@ -75,7 +75,7 @@ const unsupported: Entry[] = [
   { term: "Azure", group: "Unsupported", aliases: ["azure", "microsoft cloud"] },
   { term: "Salesforce, SAP or ServiceNow", group: "Unsupported", aliases: ["salesforce", "sap ", "servicenow"] },
   { term: "Published research", group: "Unsupported", aliases: ["publication", "peer-reviewed", "peer reviewed", "phd", "research paper"] },
-  { term: "On-site or customer-site deployment engagements", group: "Unsupported", aliases: ["forward deployed", "deployment engineer", "customer site", "on-site deployment"] },
+  { term: "On-site or customer-site deployment engagements", group: "Unsupported", aliases: ["customer site", "customer-site", "client site", "client-site", "on-site deployment", "onsite deployment", "on site with customers"] },
   { term: "Security clearance", group: "Unsupported", aliases: ["security clearance", "ts/sci", "clearance required"] },
 ];
 

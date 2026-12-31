@@ -10,10 +10,9 @@ type Props = {
 };
 
 const shell = {
-  drawer:
-    "fixed inset-y-0 left-auto right-0 m-0 h-full max-h-none w-full max-w-[42rem] border-l border-rule bg-paper p-0",
+  drawer: "fixed inset-y-0 left-auto right-0 m-0 h-full max-h-none w-full max-w-[42rem] border-l border-edge p-0",
   centred:
-    "fixed left-1/2 right-auto top-[8vh] m-0 max-h-[84vh] w-[calc(100%-1.5rem)] max-w-[38rem] -translate-x-1/2 border border-rule bg-paper p-0",
+    "fixed left-1/2 right-auto top-[8vh] m-0 max-h-[84vh] w-[calc(100%-1.5rem)] max-w-[38rem] -translate-x-1/2 border border-edge p-0",
 } as const;
 
 export function Dialog({ open, onClose, title, subtitle, variant = "drawer", children }: Props) {
@@ -46,22 +45,22 @@ export function Dialog({ open, onClose, title, subtitle, variant = "drawer", chi
       onClick={(event) => {
         if (event.target === ref.current) onClose();
       }}
-      className={`${shell[variant]} text-ink`}
+      className={`sheet-white ${shell[variant]}`}
     >
       <div className="flex h-full max-h-[inherit] flex-col">
-        <header className="flex items-start justify-between gap-4 border-b border-rule bg-card px-5 py-4">
+        <header className="flex items-start justify-between gap-4 border-b border-edge px-5 py-4">
           <div className="min-w-0">
-            <h2 id={titleId} className="font-mono text-sm uppercase tracking-[0.1em] text-ink">
+            <h2 id={titleId} className="font-mono text-sm uppercase tracking-[0.08em]">
               {title}
             </h2>
             {subtitle ? (
-              <p id={subtitleId} className="mt-1 text-sm text-muted">
+              <p id={subtitleId} className="mt-1 text-sm text-dim">
                 {subtitle}
               </p>
             ) : null}
           </div>
           <div className="flex shrink-0 items-center gap-2">
-            <span className="label hidden sm:inline">Esc</span>
+            <span className="field hidden sm:inline">Esc</span>
             <button type="button" onClick={onClose} className="btn">
               Close
             </button>

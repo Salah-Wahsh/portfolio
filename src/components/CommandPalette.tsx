@@ -64,12 +64,12 @@ export function CommandPalette({ open, onClose, commands }: Props) {
               run(results[active]);
             }
           }}
-          className="w-full border border-rule bg-card px-3 py-2.5 font-mono text-sm text-ink placeholder:text-faint"
+          className="w-full border border-edge bg-sheet px-3 py-2.5 font-mono text-sm text-fg placeholder:text-dim"
         />
 
-        <ul id={listId} role="listbox" aria-label="Commands" className="border border-rule bg-card">
+        <ul id={listId} role="listbox" aria-label="Commands" className="border border-edge bg-sheet">
           {results.length === 0 ? (
-            <li className="px-3 py-3 text-sm text-muted">No command matches that.</li>
+            <li className="px-3 py-3 text-sm text-dim">No command matches that.</li>
           ) : (
             results.map((command, index) => (
               <li
@@ -79,12 +79,12 @@ export function CommandPalette({ open, onClose, commands }: Props) {
                 aria-selected={index === active}
                 onMouseEnter={() => setActive(index)}
                 onClick={() => run(command)}
-                className={`flex cursor-pointer items-baseline justify-between gap-3 border-b border-rule px-3 py-2.5 last:border-b-0 ${
-                  index === active ? "bg-accent-soft" : ""
+                className={`flex cursor-pointer items-baseline justify-between gap-3 border-b border-edge px-3 py-2.5 last:border-b-0 ${
+                  index === active ? "bg-sheet" : ""
                 }`}
               >
                 <span className="text-sm">{command.label}</span>
-                <span className="label shrink-0">{command.hint ?? command.group}</span>
+                <span className="field shrink-0">{command.hint ?? command.group}</span>
               </li>
             ))
           )}

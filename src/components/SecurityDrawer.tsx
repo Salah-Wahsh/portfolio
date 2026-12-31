@@ -13,7 +13,7 @@ const staticControls: Control[] = [
   {
     name: "No third-party requests on load",
     detail:
-      "Both font families are self-hosted Latin-subset woff2 files. There is no analytics, no tag manager, no CDN, no web font service and no tracking pixel, so the page talks to its own origin only until you ask the role-fit drawer to call the proxy.",
+      "All three font families are self-hosted Latin-subset woff2 files. There is no analytics, no tag manager, no CDN, no web font service and no tracking pixel, so the page talks to its own origin only until you ask the role-fit drawer to call the proxy.",
   },
   {
     name: "No HTML from untrusted input",
@@ -84,11 +84,11 @@ const limits = [
 
 function ControlList({ items }: { items: readonly Control[] }) {
   return (
-    <ul className="space-y-px border border-rule bg-rule">
+    <ul className="space-y-px border border-edge bg-edge">
       {items.map((control) => (
-        <li key={control.name} className="bg-card p-4">
-          <p className="font-mono text-xs font-medium text-accent">{control.name}</p>
-          <p className="mt-2 text-sm leading-relaxed text-muted">{control.detail}</p>
+        <li key={control.name} className="bg-sheet p-4">
+          <p className="font-mono text-xs font-medium text-fg">{control.name}</p>
+          <p className="mt-2 text-sm leading-relaxed text-dim">{control.detail}</p>
         </li>
       ))}
     </ul>
@@ -107,17 +107,17 @@ export function SecurityDrawer({ open, onClose }: { open: boolean; onClose: () =
     >
       <div className="flex flex-col gap-6">
         <section>
-          <h3 className="label">Active on this static site</h3>
+          <h3 className="field">Active on this static site</h3>
           <div className="mt-3">
             <ControlList items={staticControls} />
           </div>
         </section>
 
         <section>
-          <h3 className="label">
+          <h3 className="field">
             Applies to the role-fit proxy / {proxyConfigured ? "configured in this build" : "not configured in this build"}
           </h3>
-          <p className="mt-2 text-sm leading-relaxed text-muted">
+          <p className="mt-2 text-sm leading-relaxed text-dim">
             {proxyConfigured
               ? "This build points at a proxy, so the controls below are in force for every role-fit request it makes."
               : "This build has no proxy endpoint, so the role-fit drawer runs fully offline and none of the controls below are in play yet. The Worker source and its deploy steps are in the worker directory of this repository."}
@@ -128,19 +128,19 @@ export function SecurityDrawer({ open, onClose }: { open: boolean; onClose: () =
         </section>
 
         <section>
-          <h3 className="label">Known limits</h3>
+          <h3 className="field">Known limits</h3>
           <ul className="mt-3 space-y-3">
             {limits.map((limit) => (
-              <li key={limit.slice(0, 40)} className="border-l-2 border-accent bg-card py-2 pl-4 text-sm leading-relaxed text-muted">
+              <li key={limit.slice(0, 40)} className="border-l-2 border-edge bg-sheet py-2 pl-4 text-sm leading-relaxed text-dim">
                 {limit}
               </li>
             ))}
           </ul>
         </section>
 
-        <section className="border border-rule bg-card p-4">
-          <h3 className="label">For reviewers</h3>
-          <p className="mt-3 text-sm leading-relaxed text-muted">
+        <section className="border border-edge bg-sheet p-4">
+          <h3 className="field">For reviewers</h3>
+          <p className="mt-3 text-sm leading-relaxed text-dim">
             There is one console message on load and one harmless flag hidden in the client bundle. No real secret is involved,
             and no live service belongs to anyone but me.
           </p>

@@ -1,15 +1,16 @@
 # salah-wahsh.github.io/portfolio
 
-A field dossier rather than a portfolio template: four pieces of work written as the state before and
-the state after, an offline role-fit brief, and a written-up security posture for the page itself.
+A set of engineering drawings rather than a portfolio template: four pieces of work written as the
+state before and the state after, an offline role-fit brief, and a written-up security posture for
+the page itself.
 
 Live at <https://salah-wahsh.github.io/portfolio/>.
 
 ## Stack
 
 React 18, TypeScript in strict mode, Vite 6, Tailwind CSS 3, Vitest. No UI library, no animation
-library, no 3D. Two self-hosted Latin-subset `woff2` fonts, so the page makes no third-party request
-on load.
+library, no 3D. Three self-hosted Latin-subset `woff2` fonts, so the page makes no third-party
+request on load.
 
 ```sh
 npm install
