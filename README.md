@@ -1,8 +1,8 @@
 # salah-wahsh.github.io/portfolio
 
-A set of engineering drawings rather than a portfolio template: four pieces of work written as the
-state before and the state after, an offline role-fit brief, and a written-up security posture for
-the page itself.
+A set of engineering drawings rather than a portfolio template: the work, the teaching, the
+open-source tools and the home lab, each on its own sheet, plus an offline role-fit brief and a
+written-up security posture for the page itself.
 
 Live at <https://salah-wahsh.github.io/portfolio/>.
 
@@ -28,6 +28,10 @@ the role-fit matcher, the timeline and the facts the Worker grounds its model on
 `evidence` entry with an id, and components cite ids rather than repeating prose, so nothing can drift
 between sections. A row carries a chart only where a real before figure exists; where no before is
 recorded at all, the row shows the delivered work with no before column.
+
+The lab titles, licences and tool behaviour come from the author's own public repositories, read at
+their default branch: `EH-AAST` at `207f801`, `mac-hdmi-fix` at `703e9e8` and
+`joyroom-usb-volume-macos` at `f4609b9`.
 
 `tests/forbiddenContent.test.ts` fails the build if an em dash, placeholder prose or a phone-shaped
 number reaches the source or the built output.
@@ -55,7 +59,9 @@ configured proxy is the only origin the page may call.
 One native `<dialog>` primitive backs the command palette and both drawers, so focus trapping, focus
 return and Escape come from the platform. `Cmd+K` and `Ctrl+K` open the palette, and a visible button
 does the same for touch. The home lab topology is DOM text, operable by keyboard, with a written text
-equivalent. The layout holds at 360px with no horizontal scrolling.
+equivalent. The two open-source illustrations are a toggle button and a native range input, so they
+work by keyboard and by touch and never play audio. The layout holds at 360px with no horizontal
+scrolling, and every drawing has a phone composition rather than a shrunken desktop one.
 
 Every drawing is rendered in its finished state and GSAP only replays it, so the page is complete
 before any animation runs. `src/lib/motion.ts` imports GSAP dynamically after first render, skips the

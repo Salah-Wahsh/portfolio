@@ -9,7 +9,7 @@ const respond = (payload: unknown, status = 200): typeof fetch =>
 
 const valid = {
   brief: ["He shipped the app and then fixed the pipeline behind it."],
-  evidenceIds: ["noon-saas-exit", "noon-build-time"],
+  evidenceIds: ["noon-workforce-app", "noon-build-time"],
   unmatched: ["Kubernetes"],
 };
 
@@ -25,25 +25,25 @@ describe("requestRemoteBrief", () => {
     const result = await requestRemoteBrief(body, respond(valid), URL_UNDER_TEST);
     expect(result.ok).toBe(true);
     if (!result.ok) return;
-    expect(result.value.evidence.map((item) => item.id)).toEqual(["noon-saas-exit", "noon-build-time"]);
-    expect(result.value.evidence[0]?.claim).toContain("8 weeks");
+    expect(result.value.evidence.map((item) => item.id)).toEqual(["noon-workforce-app", "noon-build-time"]);
+    expect(result.value.evidence[0]?.claim).toContain("11 Android release versions");
     expect(result.value.unmatched).toEqual(["Kubernetes"]);
   });
 
   it("rejects an evidence id that is not in the fact set", async () => {
     const result = await requestRemoteBrief(
       body,
-      respond({ ...valid, evidenceIds: ["noon-saas-exit", "invented-fact"] }),
+      respond({ ...valid, evidenceIds: ["noon-workforce-app", "invented-fact"] }),
       URL_UNDER_TEST,
     );
     expect(result).toEqual({ ok: false, reason: "malformed" });
   });
 
   it.each([
-    ["a missing brief", { evidenceIds: ["noon-saas-exit"] }],
-    ["an empty brief", { brief: [], evidenceIds: ["noon-saas-exit"] }],
-    ["a non-string brief entry", { brief: [42], evidenceIds: ["noon-saas-exit"] }],
-    ["a blank brief entry", { brief: ["  "], evidenceIds: ["noon-saas-exit"] }],
+    ["a missing brief", { evidenceIds: ["noon-workforce-app"] }],
+    ["an empty brief", { brief: [], evidenceIds: ["noon-workforce-app"] }],
+    ["a non-string brief entry", { brief: [42], evidenceIds: ["noon-workforce-app"] }],
+    ["a blank brief entry", { brief: ["  "], evidenceIds: ["noon-workforce-app"] }],
     ["missing evidence ids", { brief: ["text"] }],
     ["an unmatched list of the wrong type", { brief: ["text"], evidenceIds: [], unmatched: "Kubernetes" }],
     ["a bare array", []],

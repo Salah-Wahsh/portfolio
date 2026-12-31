@@ -4,19 +4,26 @@ export type Evidence = {
   context: string;
 };
 
-export type FieldReport = {
+export type Metric = {
+  beforeValue: number;
+  afterValue: number;
+  unit: string;
+  beforeLabel: string;
+  afterLabel: string;
+};
+
+export type WorkEntry = {
   id: string;
   org: string;
   role: string;
   period: string;
   summary: string;
   stack: string[];
-  link?: { label: string; href: string };
-  transitions: Array<{
+  points: Array<{
     label: string;
     before?: string;
     after: string;
-    metric?: { beforeValue: number; afterValue: number; unit: string; beforeLabel: string; afterLabel: string };
+    metric?: Metric;
     evidenceId: string;
   }>;
 };
@@ -49,63 +56,52 @@ export const cvs = [
 
 export const evidence: Evidence[] = [
   {
-    id: "noon-saas-exit",
+    id: "noon-workforce-app",
     claim:
-      "Built a cross-platform EN/AR workforce mobile app from scratch to production in 8 weeks ahead of a SaaS exit, with its FastAPI backend and Next.js App Router operations and admin portals, across 11 releases.",
+      "Helped build a bilingual EN and AR workforce mobile app on Expo Router, with RTL layout checks and split Android and iOS Jest suites, alongside its FastAPI backend and Next.js operations and admin portals, and prepared 11 Android release versions.",
     context: "noon, Software Development Engineer I, Aug 2025 to present",
-  },
-  {
-    id: "noon-import-memory",
-    claim:
-      "Cut 200k-row import memory from 6 GB to under 80 MB by moving the pipeline to streaming.",
-    context: "noon, backend data pipelines",
-  },
-  {
-    id: "noon-export-queue",
-    claim:
-      "Built an async queue-worker export service with signed-URL downloads, 5.7x faster.",
-    context: "noon, backend data pipelines",
-  },
-  {
-    id: "noon-android-sso",
-    claim:
-      "Hardened cross-app Android SSO with certificate validation and server-side session checks, resolved a JWT audience mismatch at the identity provider, and added QR sign-in and screen-capture blocking.",
-    context: "noon, mobile identity",
   },
   {
     id: "noon-rbac",
     claim:
-      "Managed authorization across production services and web portals through a central policy-based access control service covering 27 permissions and 3 roles, with route-level guards and tenant isolation.",
+      "Integrated an existing central policy service into an API, mapping 28 permissions for an existing four-role policy, aligning REST and web access checks and modelling allowed, denied and unresolved separately so a partial policy outage fails closed only where it must.",
     context: "noon, platform authorization",
+  },
+  {
+    id: "noon-android-sso",
+    claim:
+      "Extended an existing shared-device Android sign-in integration to 3 peer apps behind a signature-protected provider, guarded logout against delayed restore callbacks, fixed an oversized cookie header and gated sensitive screens against capture.",
+    context: "noon, mobile identity",
   },
   {
     id: "noon-build-time",
     claim:
-      "Profiled and cached Google Cloud Build pipelines, cutting Android warm build times from about 10 minutes to about 5 minutes.",
+      "Cut identical-source Android staging builds from 8m39s cold to 5m15s warm by preinstalling the JDK and running SDK, npm and validation work in parallel with Gradle.",
     context: "noon, CI/CD",
   },
   {
     id: "noon-pipeline-security",
     claim:
-      "Secured CI/CD with automated dependency scanning, secret scanning via gitleaks, and Cloud Secret Manager, and maintained 2,400+ automated tests across Jest, Playwright and pytest.",
+      "Wired baseline-aware dependency audits, gitleaks secret scanning on pull requests and Cloud Secret Manager into CI, and authored 323 pytest test functions across 23 API test modules.",
     context: "noon, CI/CD and test ownership",
   },
   {
     id: "noon-stack",
     claim:
-      "Work daily in TypeScript, Python, React Native (Expo), Next.js, FastAPI, Docker and Google Cloud (Cloud Build, Secret Manager, GCS, BigQuery).",
+      "Work daily in TypeScript, Python, React Native (Expo), Next.js, FastAPI, Docker and Google Cloud (Cloud Build, Secret Manager, Cloud Storage, BigQuery).",
     context: "noon, current stack",
   },
   {
-    id: "aws-ccp",
-    claim: "AWS Certified Cloud Practitioner, passed June 2025, Credly verified.",
-    context: "Amazon Web Services certification",
+    id: "storktech",
+    claim:
+      "Contributed to the Triple A platform across a React frontend, a NestJS backend and a shared TypeScript models package, including mobile app tour and offers features, event-driven backend architecture, JWT and third-party OAuth authentication and production observability.",
+    context: "STORKTECH, Full Stack Web Developer, Jun 2024 to Jul 2025, part time then full time from Feb 2025",
   },
   {
-    id: "cyberops",
+    id: "storktech-web",
     claim:
-      "Cisco CyberOps Associate course completion through Cisco Networking Academy, covering SOC threat analysis, Linux and Windows security analysis, network protocols and security operations.",
-    context: "Cisco Networking Academy, May 2023",
+      "Delivered client and marketing web systems alongside the platform, working sprints in Jira and Confluence.",
+    context: "STORKTECH, Full Stack Web Developer, Jun 2024 to Jul 2025",
   },
   {
     id: "siware-offline-llm",
@@ -120,10 +116,22 @@ export const evidence: Evidence[] = [
     context: "Si-Ware Systems internship",
   },
   {
+    id: "teaching-span",
+    claim:
+      "Teach practical undergraduate labs across three year levels: Ethical Hacking and Penetration Testing (4th year), Software Security (3rd year) and Problem Solving (1st year).",
+    context: "AASTMT, Teaching Assistant, Sep 2024 to present",
+  },
+  {
     id: "eh-aast-portal",
     claim:
       "Built and maintain EH-AAST, an open-source interactive web lab portal for 4th-year Ethical Hacking and Penetration Testing (CCY4202), with guided labs, cheatsheets, tooling references and an HTTP request highlighter.",
     context: "AASTMT, Teaching Assistant",
+  },
+  {
+    id: "eh-aast-labs",
+    claim:
+      "Published 8 lab pages in that portal, running from security concepts and Burp Suite through SQL injection, cross-site scripting, broken access control, file upload, OS command injection and recon.",
+    context: "AASTMT, EH-AAST portal, read at commit 207f801",
   },
   {
     id: "sws-curriculum",
@@ -132,10 +140,10 @@ export const evidence: Evidence[] = [
     context: "AASTMT, Teaching Assistant",
   },
   {
-    id: "teaching-span",
+    id: "gdsc",
     claim:
-      "Teach practical undergraduate labs across three year levels: Ethical Hacking and Penetration Testing (4th year), Software Security (3rd year) and Problem Solving (1st year).",
-    context: "AASTMT, Sep 2024 to present",
+      "As GDSC AASTMT-Cairo Co-Lead and Head of Cybersecurity, authored and delivered a 7-session cybersecurity track and co-launched a Big Data track with 25 GDSC MENA chapters, enrolling 70+ students from AASTMT-Cairo.",
+    context: "Google Developer Student Clubs, Sep 2022 to Jul 2023",
   },
   {
     id: "homelab",
@@ -146,26 +154,20 @@ export const evidence: Evidence[] = [
   {
     id: "mac-hdmi-fix",
     claim:
-      "Wrote mac-hdmi-fix, a Shell and Swift utility that corrects limited-range YCbCr output, 1.961 TV gamma and a locked 60Hz refresh rate on Apple Silicon Macs driving external HDMI monitors, with no sudo and no reboot.",
-    context: "Open source, Dec 2026",
+      "Wrote mac-hdmi-fix, an MIT-licensed Shell and Swift utility that reads a monitor's own EDID, switches an Apple Silicon Mac to full-range RGB at the highest rate the monitor offers, replaces the 1.961 TV gamma profile macOS generates, and reverts to the saved baseline on one command, with no sudo and no reboot.",
+    context: "Open source, Dec 2026, read at commit 703e9e8",
   },
   {
     id: "joyroom-volume",
     claim:
-      "Wrote joyroom-usb-volume-macos, a Swift CoreAudio menu-bar utility that restores volume control on budget USB-C DAC headphones stuck at full volume, with no kernel extension and no third-party driver.",
-    context: "Open source, Dec 2026",
+      "Wrote joyroom-usb-volume-macos, an MIT-licensed Swift menu-bar app that uses Core Audio process taps to attenuate system audio in software for budget USB-C DAC headphones whose firmware ignores volume commands, with per-frame smoothing and an optional ear-safety ceiling, and no kernel extension or third-party driver.",
+    context: "Open source, Dec 2026, read at commit f4609b9",
   },
   {
     id: "rustbridge",
     claim:
-      "Built RustBridge, a pure-Rust iPhone USB transfer and file manager for Linux that talks to the usbmuxd Unix socket and Apple File Conduit directly, with a 60fps egui desktop GUI and a CLI, and no OpenSSL or C dependency.",
-    context: "Personal systems project, public release pending",
-  },
-  {
-    id: "storktech",
-    claim:
-      "Delivered the Triple A full-stack platform and client web systems in TypeScript, React and NestJS, with event-driven backend architecture, JWT and third-party OAuth authentication, and production observability.",
-    context: "STORKTECH, Full Stack Web Developer, Jun 2024 to Jul 2025",
+      "Wrote RustBridge, an MIT-licensed iPhone USB transfer and file manager for Linux with a pure-Rust protocol stack over the usbmuxd socket, lockdownd and Apple File Conduit, atomic verified transfers that never leave a corrupt partial file, and both a non-blocking egui desktop GUI and a scriptable CLI.",
+    context: "Open source, read at commit 3ba9918",
   },
   {
     id: "nbe",
@@ -180,15 +182,8 @@ export const evidence: Evidence[] = [
     context: "AASTMT B.Sc. graduation project, 2023",
   },
   {
-    id: "gdsc",
-    claim:
-      "As GDSC AASTMT-Cairo Co-Lead and Head of Cybersecurity, authored and delivered a 7-session cybersecurity track and co-launched a Big Data track with 25 GDSC MENA chapters, enrolling 70+ students from AASTMT-Cairo.",
-    context: "Google Developer Student Clubs, Sep 2022 to Jul 2023",
-  },
-  {
     id: "ecpc",
-    claim:
-      "Placed 26th in The 2020 AAST Collegiate Programming Contest (ICPC/ACPC).",
+    claim: "Placed 26th in The 2020 AAST Collegiate Programming Contest (ICPC/ACPC).",
     context: "Competitive programming, Nov 2020",
   },
   {
@@ -196,6 +191,17 @@ export const evidence: Evidence[] = [
     claim:
       "B.Sc. Computer Science from AASTMT, Magna cum laude, GPA 3.75 of 4.0 across 144 credit hours.",
     context: "Sep 2019 to Jul 2023",
+  },
+  {
+    id: "aws-ccp",
+    claim: "AWS Certified Cloud Practitioner, passed June 2025, Credly verified.",
+    context: "Amazon Web Services certification",
+  },
+  {
+    id: "cyberops",
+    claim:
+      "Cisco CyberOps Associate course completion through Cisco Networking Academy, covering SOC threat analysis, Linux and Windows security analysis, network protocols and security operations.",
+    context: "Cisco Networking Academy, May 2023",
   },
   {
     id: "codebase",
@@ -216,11 +222,11 @@ export const skills: Array<{ group: string; items: string[] }> = [
   },
   {
     group: "Backend and data",
-    items: ["FastAPI", "NestJS", "Node.js", "PostgreSQL", "BigQuery", "REST", "Queue workers", "Streaming pipelines"],
+    items: ["FastAPI", "NestJS", "Node.js", "PostgreSQL", "MySQL", "BigQuery", "REST", "Event-driven services"],
   },
   {
     group: "Cloud and delivery",
-    items: ["Google Cloud", "Cloud Build", "Secret Manager", "GCS", "AWS", "Docker", "Caddy", "CI/CD"],
+    items: ["Google Cloud", "Cloud Build", "Secret Manager", "Cloud Storage", "AWS", "Docker", "Caddy", "CI/CD"],
   },
   {
     group: "Security",
@@ -245,62 +251,68 @@ export const skills: Array<{ group: string; items: string[] }> = [
   },
   {
     group: "Ways of working",
-    items: [
-      "Teaching and mentoring",
-      "Jira and Confluence",
-      "Arabic and English product work",
-    ],
+    items: ["Teaching and mentoring", "Jira and Confluence", "Arabic and English product work"],
   },
 ];
 
-export const fieldReports: FieldReport[] = [
+export const work: WorkEntry[] = [
   {
     id: "noon",
     org: "noon",
     role: "Software Development Engineer I",
     period: "Aug 2025 to present",
     summary:
-      "A workforce product had to exist, work in Arabic and English and reach production in 8 weeks ahead of a SaaS exit. I built the app, the FastAPI backend and the Next.js operations and admin portals, then worked on the data pipelines, the identity layer and the build system behind them.",
+      "A bilingual workforce product: a mobile app for staff, operations and admin portals for the people running them, and a FastAPI backend under both. I work on that product with other engineers, and on the identity, authorization and build systems around it.",
     stack: ["React Native (Expo)", "Next.js App Router", "FastAPI", "Python", "TypeScript", "Google Cloud Build", "Docker"],
-    transitions: [
+    points: [
       {
-        label: "Workforce app",
-        before: "No in-house workforce app, and a SaaS exit 8 weeks out.",
+        label: "Workforce product",
         after:
-          "A cross-platform EN/AR React Native app in production with its FastAPI backend and Next.js operations and admin portals, shipped across 11 releases.",
-        evidenceId: "noon-saas-exit",
-      },
-      {
-        label: "200k-row import",
-        before: "Importing 200k rows held about 6 GB in memory.",
-        after: "A streaming pipeline holds under 80 MB for the same import.",
-        metric: { beforeValue: 6144, afterValue: 80, unit: "MB", beforeLabel: "6 GB", afterLabel: "under 80 MB" },
-        evidenceId: "noon-import-memory",
-      },
-      {
-        label: "Android warm build",
-        before: "Warm Android builds on Cloud Build took about 10 minutes.",
-        after: "Build profiling and caching brought them to about 5 minutes.",
-        metric: { beforeValue: 10, afterValue: 5, unit: "min", beforeLabel: "about 10 min", afterLabel: "about 5 min" },
-        evidenceId: "noon-build-time",
-      },
-      {
-        label: "Data export",
-        after: "An async queue-worker export service with signed-URL downloads, 5.7x faster.",
-        evidenceId: "noon-export-queue",
-      },
-      {
-        label: "Cross-app identity",
-        before: "Sign-in shared across Android apps.",
-        after:
-          "Certificate validation and server-side session checks on the handoff, a JWT audience mismatch resolved at the identity provider, plus QR sign-in and screen-capture blocking.",
-        evidenceId: "noon-android-sso",
+          "Helped build the EN and AR mobile app, its FastAPI backend and the Next.js operations and admin portals, and prepared 11 Android release versions.",
+        evidenceId: "noon-workforce-app",
       },
       {
         label: "Authorization",
+        before: "An API checked access on its own terms.",
         after:
-          "One central policy-based access control service across production services and web portals, covering 27 permissions and 3 roles, with route-level guards and tenant isolation.",
+          "An existing central policy service integrated into it, mapping 28 permissions for an existing four-role policy, with allowed, denied and unresolved modelled separately during a partial outage.",
         evidenceId: "noon-rbac",
+      },
+      {
+        label: "Shared-device sign-in",
+        before: "Shared Android sign-in reached one app.",
+        after:
+          "Extended to 3 peer apps behind a signature-protected provider, with logout guarded against delayed restore callbacks and sensitive screens gated against capture.",
+        evidenceId: "noon-android-sso",
+      },
+      {
+        label: "Android staging build",
+        before: "Identical-source staging builds took 8m39s cold.",
+        after: "Preinstalling the JDK and parallelising setup with Gradle brought a warm run to 5m15s.",
+        metric: { beforeValue: 519, afterValue: 315, unit: "s", beforeLabel: "8m39s cold", afterLabel: "5m15s warm" },
+        evidenceId: "noon-build-time",
+      },
+    ],
+  },
+  {
+    id: "storktech",
+    org: "STORKTECH",
+    role: "Full Stack Web Developer, part time then full time from Feb 2025",
+    period: "Jun 2024 to Jul 2025",
+    summary:
+      "The Triple A platform, built as a React frontend and a NestJS backend with a shared TypeScript models package between them, so both sides compile against the same contract. I contributed across all three, plus the client and marketing web systems beside them.",
+    stack: ["TypeScript", "React", "NestJS", "Shared models package", "JWT and OAuth", "Jira"],
+    points: [
+      {
+        label: "Triple A platform",
+        after:
+          "Frontend, backend and the shared models package between them, with mobile app tour and offers features, event-driven backend architecture, JWT and third-party OAuth authentication and production observability.",
+        evidenceId: "storktech",
+      },
+      {
+        label: "Client and marketing web",
+        after: "Client and marketing web systems delivered beside the platform, in sprints run through Jira and Confluence.",
+        evidenceId: "storktech-web",
       },
     ],
   },
@@ -312,85 +324,113 @@ export const fieldReports: FieldReport[] = [
     summary:
       "An internal admin dashboard that turns plain-language questions into database queries and visual reports, running its language model completely offline so there is zero cloud data leakage.",
     stack: ["Node.js", "React", "PostgreSQL", "GPT4All (fully offline)"],
-    transitions: [
+    points: [
       {
         label: "Natural-language analytics",
         after:
-          "A fully offline GPT4All model inside an internal admin dashboard, turning plain-language questions into dynamic database queries and visual reports, with zero cloud data leakage.",
+          "A fully offline GPT4All model inside an internal admin dashboard, turning plain-language questions into dynamic database queries and visual reports.",
         evidenceId: "siware-offline-llm",
       },
-    ],
-  },
-  {
-    id: "aastmt",
-    org: "AASTMT",
-    role: "Teaching Assistant, College of Computing and Information Technology",
-    period: "Sep 2024 to present, part time",
-    summary:
-      "I teach practical labs across three year levels. For the 4th-year Ethical Hacking course I built and maintain an interactive web lab portal, so students get a workspace they can run things in rather than static PDF handouts.",
-    stack: ["Web lab portal", "Ethical hacking toolchain", "Curriculum design"],
-    link: { label: "Open the live EH-AAST lab portal", href: "https://salah-wahsh.github.io/EH-AAST/" },
-    transitions: [
       {
-        label: "Ethical Hacking labs (CCY4202)",
-        before: "Lab material reached students as static PDF handouts.",
-        after:
-          "EH-AAST, an open-source interactive web lab portal with guided labs, cheatsheets, tooling references and an HTTP request highlighter, live and maintained.",
-        evidenceId: "eh-aast-portal",
-      },
-      {
-        label: "Software Security (3rd year)",
-        after:
-          "11 structured lab sections written and delivered for 3rd-year CS, with grading managed across the CY1 and CY2 cohorts.",
-        evidenceId: "sws-curriculum",
-      },
-    ],
-  },
-  {
-    id: "systems",
-    org: "Systems and self-hosted infrastructure",
-    role: "Personal engineering",
-    period: "2026",
-    summary:
-      "Three problem-driven systems tools, written against the macOS display subsystem, CoreAudio and the Linux USB stack, plus the self-hosted Linux Docker stack they sit alongside.",
-    stack: ["Swift", "Rust", "Shell", "Docker", "Linux", "Caddy"],
-    transitions: [
-      {
-        label: "mac-hdmi-fix",
-        before:
-          "Apple Silicon Macs on external HDMI washed out to limited-range YCbCr, rendered at 1.961 TV gamma and locked to 60Hz.",
-        after:
-          "A Shell and Swift watcher daemon corrects colour range, gamma and refresh rate live, with no sudo and no reboot.",
-        evidenceId: "mac-hdmi-fix",
-      },
-      {
-        label: "joyroom-usb-volume-macos",
-        before: "Budget USB-C DAC headphones sat stuck at full volume on macOS.",
-        after:
-          "A Swift CoreAudio menu-bar utility restores volume control, with no kernel extension and no third-party driver.",
-        evidenceId: "joyroom-volume",
-      },
-      {
-        label: "RustBridge",
-        before: "Multi-gigabyte iPhone to Linux USB transfers crashed, with gvfs-afc and ifuse freezing.",
-        after:
-          "A pure-Rust client speaking to the usbmuxd Unix socket and Apple File Conduit directly, with a 60fps egui GUI and a CLI, and no OpenSSL or C dependency.",
-        evidenceId: "rustbridge",
+        label: "Release workflow",
+        after: "Dev, test and prod branching with release versioning and artifact management, in a GitHub and JIRA workflow.",
+        evidenceId: "siware-workflow",
       },
     ],
   },
 ];
 
-export const repositories = [
-  { name: "EH-AAST", note: "Interactive Ethical Hacking lab portal", href: "https://github.com/Salah-Wahsh/EH-AAST" },
-  { name: "mac-hdmi-fix", note: "Apple Silicon HDMI colour, gamma and refresh fix", href: "https://github.com/Salah-Wahsh/mac-hdmi-fix" },
+export type Lab = { number: string; title: string; href: string };
+
+const LAB_BASE = "https://salah-wahsh.github.io/EH-AAST/labs";
+
+export const teaching = {
+  courses: [
+    {
+      year: "4th year",
+      name: "Ethical Hacking and Penetration Testing",
+      code: "CCY4202",
+      detail: "The course the EH-AAST portal was built for.",
+      evidenceId: "eh-aast-portal",
+    },
+    {
+      year: "3rd year",
+      name: "Software Security",
+      code: "SWS",
+      detail: "11 lab sections authored and delivered, with grading across the CY1 and CY2 cohorts.",
+      evidenceId: "sws-curriculum",
+    },
+    {
+      year: "1st year",
+      name: "Problem Solving",
+      code: null,
+      detail: "First programming labs, where the habits start.",
+      evidenceId: "teaching-span",
+    },
+  ],
+  labSections: 11,
+  labs: [
+    { number: "01", title: "Security concepts and web prerequisites", href: `${LAB_BASE}/lab01.html` },
+    { number: "02", title: "Web app basics and Burp Suite", href: `${LAB_BASE}/lab02.html` },
+    { number: "03", title: "SQL injection", href: `${LAB_BASE}/lab03.html` },
+    { number: "04", title: "Cross-site scripting", href: `${LAB_BASE}/lab04.html` },
+    { number: "05", title: "Broken access control", href: `${LAB_BASE}/lab05.html` },
+    { number: "06", title: "File upload vulnerabilities and web shells", href: `${LAB_BASE}/lab06.html` },
+    { number: "06B", title: "OS command injection", href: `${LAB_BASE}/lab06b.html` },
+    { number: "07", title: "Recon, scanning and enumeration", href: `${LAB_BASE}/lab07.html` },
+  ] satisfies Lab[],
+  community: [
+    { label: "Cybersecurity track", detail: "7 sessions authored and delivered, from web CTFs to security careers." },
+    { label: "Big Data track", detail: "Co-launched with 25 GDSC MENA chapters, 70+ students from AASTMT-Cairo." },
+  ],
+} as const;
+
+export type Tool = {
+  id: string;
+  name: string;
+  annoyance: string;
+  how: string;
+  licence: string;
+  href: string;
+  evidenceId: string;
+  illustration: "display" | "volume" | "transfer";
+};
+
+export const openSource: Tool[] = [
   {
-    name: "joyroom-usb-volume-macos",
-    note: "Driverless CoreAudio volume control for USB-C DACs",
-    href: "https://github.com/Salah-Wahsh/joyroom-usb-volume-macos",
+    id: "mac-hdmi-fix",
+    name: "mac-hdmi-fix",
+    annoyance:
+      "Plug an Apple Silicon Mac into an HDMI monitor and the picture turns milky, because macOS decides the monitor is a television.",
+    how: "It reads the monitor's own EDID, switches the live display to full-range RGB at the highest rate that monitor offers, replaces the 1.961 TV gamma profile macOS generated with one built from the real primaries, and keeps a one-command revert to the saved baseline. Shell and Swift, no sudo and no reboot.",
+    licence: "MIT",
+    href: "https://github.com/Salah-Wahsh/mac-hdmi-fix",
+    evidenceId: "mac-hdmi-fix",
+    illustration: "display",
   },
-  { name: "RustBridge", note: "Pure-Rust iPhone USB transfer for Linux", href: null, status: "Public release pending" },
-] as const;
+  {
+    id: "joyroom-usb-volume-macos",
+    name: "joyroom-usb-volume-macos",
+    annoyance:
+      "Some budget USB-C headphones play everything at full volume: the Mac's slider moves, the sound does not.",
+    how: "A menu-bar app taps system audio through Core Audio process taps, follows the volume macOS thinks it is sending and attenuates the signal in software before it leaves the Mac, with per-frame smoothing and an optional ear-safety ceiling. Swift, no kernel extension and no driver.",
+    licence: "MIT",
+    href: "https://github.com/Salah-Wahsh/joyroom-usb-volume-macos",
+    evidenceId: "joyroom-volume",
+    illustration: "volume",
+  },
+  {
+    id: "rustbridge",
+    name: "RustBridge",
+    annoyance:
+      "Copying a few gigabytes off an iPhone on Linux tends to freeze halfway through, and leaves a half-written file behind.",
+    how: "A pure-Rust protocol stack over the usbmuxd socket, lockdownd and Apple File Conduit, with no OpenSSL and no libimobiledevice FFI. Every transfer streams into a temporary file, is flushed, size checked and optionally hashed, then committed with an atomic rename, so an unplugged cable cannot leave a corrupt file. Desktop GUI in egui, plus a CLI.",
+    licence: "MIT",
+    href: "https://github.com/Salah-Wahsh/RustBridge",
+    evidenceId: "rustbridge",
+    illustration: "transfer",
+  },
+];
 
 export type HomelabService = { id: string; label: string; role: string };
 
@@ -437,7 +477,7 @@ export const timeline = [
     period: "Aug 2025 to present",
     kind: "Full time",
     place: "Cairo, Egypt",
-    points: ["noon-saas-exit", "noon-rbac", "noon-build-time"],
+    points: ["noon-workforce-app", "noon-rbac"],
   },
   {
     org: "AASTMT",
@@ -445,13 +485,13 @@ export const timeline = [
     period: "Sep 2024 to present",
     kind: "Part time",
     place: "Cairo, Egypt",
-    points: ["teaching-span", "eh-aast-portal"],
+    points: ["teaching-span"],
   },
   {
     org: "STORKTECH",
     role: "Full Stack Web Developer",
     period: "Jun 2024 to Jul 2025",
-    kind: "Part time",
+    kind: "Part time, then full time from Feb 2025",
     place: "Cairo, Egypt",
     points: ["storktech"],
   },
@@ -461,7 +501,7 @@ export const timeline = [
     period: "Aug to Sep 2023",
     kind: "Internship",
     place: "Cairo, Egypt",
-    points: ["siware-offline-llm", "siware-workflow"],
+    points: ["siware-offline-llm"],
   },
   {
     org: "National Bank of Egypt",
@@ -505,33 +545,33 @@ export const rolePresets: RolePreset[] = [
     label: "Forward Deployed Engineer",
     title: "Mission brief: Forward Deployed Engineer",
     brief: [
-      "Forward deployed is how I position myself. The closest match in my record is the noon work: a workforce app that did not exist, an 8-week window set by a SaaS exit, and an Arabic and English product that had to serve operations staff in their own language. I built the mobile app, the FastAPI backend and both Next.js portals, and shipped it across 11 releases.",
-      "The other half of the job is diagnosis inside a system that is already running. A 200k-row import holding 6 GB, a warm Android build taking about 10 minutes, and a JWT audience mismatch at an identity provider are not features. Streaming took the import under 80 MB, profiling and caching took the build to about 5 minutes, and the audience mismatch was resolved at the identity provider.",
+      "Forward deployed is how I position myself. The closest match in my record is the noon work: a bilingual workforce product for operations staff who use it in Arabic and English, built with other engineers across a React Native app, a FastAPI backend and two Next.js portals, with 11 Android release versions prepared.",
+      "The other half of the job is diagnosis inside a system that is already running. A warm Android staging build at 8m39s, a logout that a late callback could undo, an API checking access on its own terms. Parallelising the build took it to 5m15s, the restore path now rechecks the live session, and an existing central policy service now answers 28 permissions for that API.",
       "Explaining a technical system to people who did not build it is weekly work for me. I teach Ethical Hacking and Penetration Testing to 4th years, Software Security to 3rd years and Problem Solving to 1st years, and I authored and delivered a 7-session cybersecurity track for GDSC AASTMT-Cairo.",
     ],
-    evidenceIds: ["noon-saas-exit", "noon-import-memory", "noon-build-time", "noon-android-sso", "teaching-span", "siware-offline-llm"],
+    evidenceIds: ["noon-workforce-app", "noon-build-time", "noon-android-sso", "noon-rbac", "teaching-span", "siware-offline-llm"],
   },
   {
     id: "fullstack",
     label: "Full-Stack / Mobile SWE",
     title: "Mission brief: Full-Stack and Mobile Software Engineer",
     brief: [
-      "Front to back in one stack, in production: React Native and Expo on mobile, Next.js App Router with server-side rendering for the web portals, FastAPI and Python behind them, mostly in TypeScript. Eleven releases, not one launch.",
-      "On the backend I streamed a 200k-row import from 6 GB down to under 80 MB, and moved exports onto an async queue worker with signed-URL downloads, 5.7x faster.",
-      "Before noon I delivered the Triple A platform and client web systems at STORKTECH in React and NestJS, with event-driven services and JWT and OAuth authentication, from June 2024 to July 2025. Earlier, as an intern at Si-Ware Systems, I built an offline-LLM analytics dashboard in Node.js, React and PostgreSQL.",
+      "Front to back in one stack, in production: React Native and Expo on mobile, Next.js App Router with server-side rendering for the web portals, FastAPI and Python behind them, mostly in TypeScript. Eleven Android release versions prepared, not one launch.",
+      "Before noon I contributed to the Triple A platform at STORKTECH across a React frontend, a NestJS backend and the shared TypeScript models package between them, with event-driven services and JWT and OAuth authentication, from June 2024 to July 2025, part time at first and full time from February 2025.",
+      "Earlier, as an intern at Si-Ware Systems, I built an offline-LLM analytics dashboard in Node.js, React and PostgreSQL. Outside work I write systems tools in Swift and Rust and run a 10-container Linux Docker home lab.",
     ],
-    evidenceIds: ["noon-saas-exit", "noon-import-memory", "noon-export-queue", "storktech", "siware-offline-llm", "noon-pipeline-security"],
+    evidenceIds: ["noon-workforce-app", "noon-stack", "storktech", "siware-offline-llm", "mac-hdmi-fix", "noon-pipeline-security"],
   },
   {
     id: "appsec",
     label: "AppSec SWE",
     title: "Mission brief: Application Security Engineer",
     brief: [
-      "Two sides that rarely sit in one person: shipping the application, and teaching how applications break. On the teaching side I run 4th-year Ethical Hacking and Penetration Testing labs and wrote 11 Software Security lab sections, covering the OWASP material every week.",
-      "On the engineering side the work is authorization and identity in production. One central policy-based access control service across services and portals, 27 permissions and 3 roles, route-level guards and tenant isolation. On mobile, certificate validation and server-side session checks on a cross-app Android SSO handoff, a JWT audience mismatch resolved at the identity provider, and QR sign-in and screen-capture blocking added.",
-      "Pipeline security is part of the same job. I put automated dependency scanning, gitleaks secret scanning and Cloud Secret Manager into Cloud Build, and kept 2,400+ automated tests alive across Jest, Playwright and pytest.",
+      "Two sides that rarely sit in one person: shipping the application, and teaching how applications break. On the teaching side I run 4th-year Ethical Hacking and Penetration Testing labs, published 8 of them as an open lab portal, and wrote 11 Software Security lab sections.",
+      "On the engineering side the work is authorization and identity in production. An existing central policy service integrated into an API over 28 permissions and a four-role policy, with allowed, denied and unresolved kept apart during a partial outage. On mobile, shared Android sign-in extended to 3 peer apps behind a signature-protected provider, logout guarded against delayed restore callbacks, and sensitive screens gated against capture.",
+      "Pipeline security is part of the same job. I wired baseline-aware dependency audits, gitleaks secret scanning and Cloud Secret Manager into CI, and authored 323 pytest test functions across 23 API test modules.",
     ],
-    evidenceIds: ["noon-rbac", "noon-android-sso", "noon-pipeline-security", "eh-aast-portal", "sws-curriculum", "nbe", "homelab"],
+    evidenceIds: ["noon-rbac", "noon-android-sso", "noon-pipeline-security", "eh-aast-portal", "eh-aast-labs", "sws-curriculum", "nbe"],
   },
   {
     id: "msc",
@@ -539,9 +579,9 @@ export const rolePresets: RolePreset[] = [
     title: "Mission brief: M.Sc. Computer Science / Cybersecurity admissions",
     brief: [
       "Academic record first: a B.Sc. in Computer Science from AASTMT, Magna cum laude, GPA 3.75 of 4.0 across 144 credit hours, with coursework across the full mathematics, theory, systems and security spine of the degree. My graduation project was graded A+.",
-      "BloodShare paired tamper-resistant blockchain logging for blood-bank inventory with an ML regional demand forecast, and I built its web application and database layers. I also teach undergraduate labs across three year levels, including the 11 Software Security lab sections I wrote.",
+      "BloodShare paired tamper-resistant blockchain logging for blood-bank inventory with an ML regional demand forecast, and I built its web application and database layers. I also teach undergraduate labs across three year levels, including the 11 Software Security lab sections I wrote and the 8 published Ethical Hacking labs.",
       "Language and competition requirements are already met: TOEFL iBT 5.5 of 6.0, 110 of 120, CEFR C1, and 26th place in The 2020 AAST Collegiate Programming Contest (ICPC/ACPC).",
     ],
-    evidenceIds: ["degree", "bloodshare", "teaching-span", "sws-curriculum", "ecpc", "gdsc"],
+    evidenceIds: ["degree", "bloodshare", "teaching-span", "sws-curriculum", "eh-aast-labs", "ecpc", "gdsc"],
   },
 ];

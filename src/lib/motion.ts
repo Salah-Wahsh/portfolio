@@ -80,11 +80,3 @@ export const fillOnEnter = ({ gsap }: Motion, scope: Element, count: number) =>
     stagger: Math.min(0.9 / Math.max(count, 1), 0.06),
     scrollTrigger: { trigger: scope, start: "top 85%", once: true },
   });
-
-export const SQUARE_MB = 80;
-export const BEFORE_SQUARES = 77;
-
-export const filledSquares = (progress: number, total = BEFORE_SQUARES): number => {
-  const clamped = Math.min(Math.max(progress, 0), 1);
-  return Math.max(1, Math.round(total - (total - 1) * clamped));
-};

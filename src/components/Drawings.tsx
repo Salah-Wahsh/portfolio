@@ -1,11 +1,8 @@
-import { useState } from "react";
-import type { FieldReport } from "../facts";
-import { BEFORE_SQUARES, SQUARE_MB, drawOnEnter, fillOnEnter, filledSquares, useDrawing } from "../lib/motion";
+import type { Metric } from "../facts";
+import { drawOnEnter, fillOnEnter, useDrawing } from "../lib/motion";
 
 const SYSTEM_LABEL =
-  "Drawing: a React Native mobile app in English and Arabic, and Next.js operations and admin portals, both drawn onto a FastAPI backend. A dimension line measures 8 weeks to production, over 11 releases.";
-
-type Metric = NonNullable<FieldReport["transitions"][number]["metric"]>;
+  "Drawing: a React Native mobile app in English and Arabic, and Next.js operations and admin portals, both drawn onto a FastAPI backend. A dimension line measures the 11 Android release versions prepared between August and December 2026.";
 
 const svgProps = {
   fill: "none",
@@ -55,7 +52,7 @@ function WideSystem() {
           Python
         </text>
         <text x="280" y="488" fontSize="14" opacity="0.8" textAnchor="middle" className="font-mono">
-          8 weeks to production, 11 releases
+          11 Android release versions, Aug to Dec 2026
         </text>
       </g>
     </svg>
@@ -87,23 +84,23 @@ function TallSystem() {
         <text x="16" y="182" fontSize="15" fontWeight="600" className="font-display">
           Mobile app, EN and AR
         </text>
-        <text x="16" y="201" fontSize="12" opacity="0.8" className="font-mono">
+        <text x="16" y="201" fontSize="13" opacity="0.8" className="font-mono">
           React Native, Expo
         </text>
         <text x="16" y="338" fontSize="15" fontWeight="600" className="font-display">
           Operations and admin portals
         </text>
-        <text x="16" y="357" fontSize="12" opacity="0.8" className="font-mono">
+        <text x="16" y="357" fontSize="13" opacity="0.8" className="font-mono">
           Next.js App Router
         </text>
         <text x="170" y="436" fontSize="15" fontWeight="600" textAnchor="middle" className="font-display">
           FastAPI backend
         </text>
-        <text x="170" y="455" fontSize="12" opacity="0.8" textAnchor="middle" className="font-mono">
+        <text x="170" y="455" fontSize="13" opacity="0.8" textAnchor="middle" className="font-mono">
           Python
         </text>
-        <text x="160" y="512" fontSize="12" opacity="0.8" textAnchor="middle" className="font-mono">
-          8 weeks, 11 releases
+        <text x="160" y="512" fontSize="13" opacity="0.8" textAnchor="middle" className="font-mono">
+          11 Android release versions
         </text>
       </g>
     </svg>
@@ -111,9 +108,10 @@ function TallSystem() {
 }
 
 export function SystemDrawing() {
-  const scope = useDrawing<HTMLDivElement>(({ gsap }) => {
+  // On a phone the hero drawing sits below the fold, so it waits; on a desktop it is already in view and plays at once.
+  const scope = useDrawing<HTMLDivElement>(({ gsap }, element) => {
     gsap
-      .timeline()
+      .timeline({ scrollTrigger: { trigger: element, start: "top 90%", once: true } })
       .from(".ink-client .ink", { strokeDashoffset: 1, duration: 0.45, ease: "power1.inOut", stagger: 0.09 })
       .from(".ink-link", { strokeDashoffset: 1, duration: 0.4, ease: "power1.inOut", stagger: 0.08 }, "-=0.1")
       .from(".ink-server", { strokeDashoffset: 1, duration: 0.4, ease: "power1.inOut" })
@@ -127,83 +125,6 @@ export function SystemDrawing() {
       <WideSystem />
       <TallSystem />
     </div>
-  );
-}
-
-export function MemorySquares() {
-  const [override, setOverride] = useState<boolean | null>(null);
-  const [scrolled, setScrolled] = useState(BEFORE_SQUARES);
-
-  const scope = useDrawing<HTMLElement>(({ ScrollTrigger }, element) => {
-    let last = BEFORE_SQUARES;
-    ScrollTrigger.create({
-      trigger: element,
-      start: "top 70%",
-      end: "top 20%",
-      onUpdate: (self) => {
-        const next = filledSquares(self.progress);
-        if (next === last) return;
-        last = next;
-        setScrolled(next);
-      },
-    });
-  });
-
-  const streamed = override ?? scrolled === 1;
-  const filled = override === null ? scrolled : override ? 1 : BEFORE_SQUARES;
-  const reading = streamed
-    ? `the same import held under ${SQUARE_MB} MB once the pipeline streamed it, one square`
-    : `importing 200,000 rows held about 6 GB in memory, ${filled} of ${BEFORE_SQUARES} squares`;
-
-  return (
-    <figure ref={scope} className="m-0 grid gap-8 lg:grid-cols-[minmax(0,20rem)_minmax(0,1fr)] lg:gap-12">
-      <div className="lg:self-center">
-        <p className="field">Detail: import memory</p>
-        <figcaption
-          aria-live="polite"
-          className="mt-4 text-pretty font-display text-2xl font-semibold leading-snug sm:text-3xl"
-        >
-          {streamed
-            ? "Streaming the same 200,000-row import holds it under 80 MB."
-            : "Importing 200,000 rows held about 6 GB in memory."}
-        </figcaption>
-        <p className="note mt-4">
-          One square = {SQUARE_MB} MB. About {BEFORE_SQUARES} squares before, one after.
-        </p>
-        <div className="mt-6 flex" role="group" aria-label="Import memory, before or after">
-          {[
-            { label: "Before", value: false },
-            { label: "After", value: true },
-          ].map((option) => (
-            <button
-              key={option.label}
-              type="button"
-              aria-pressed={override === option.value}
-              onClick={() => setOverride(option.value)}
-              className={`btn -ml-px first:ml-0 ${override === option.value ? "btn-solid" : ""}`}
-            >
-              {option.label}
-            </button>
-          ))}
-        </div>
-      </div>
-
-      <div
-        role="img"
-        aria-label={`Drawing: ${reading}.`}
-        className="grid grid-cols-[repeat(11,minmax(0,1fr))] gap-1.5 sm:gap-2"
-      >
-        {Array.from({ length: BEFORE_SQUARES }, (_, index) => (
-          <span
-            key={index}
-            aria-hidden="true"
-            className={`aspect-square border border-edge transition-colors duration-200 ${
-              index < filled ? "bg-accent" : ""
-            }`}
-          />
-        ))}
-      </div>
-    </figure>
   );
 }
 
@@ -223,8 +144,8 @@ export function CountedCells({
       <div
         role="img"
         aria-label={`Drawing: ${count} cells. ${caption}`}
-        className="grid gap-1.5 sm:gap-2"
-        style={{ gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))` }}
+        className="grid w-fit max-w-full gap-1.5 sm:gap-2"
+        style={{ gridTemplateColumns: `repeat(${columns}, minmax(0, 2.5rem))` }}
       >
         {Array.from({ length: count }, (_, index) => (
           <span key={index} aria-hidden="true" className="aspect-square border border-edge p-[3px]">
@@ -237,40 +158,78 @@ export function CountedCells({
   );
 }
 
+const OFFLINE_LABEL =
+  "Drawing: an admin dashboard, a PostgreSQL database and a GPT4All model inside one boundary marked fully offline. Nothing is drawn leaving it.";
+
+function WideOffline() {
+  return (
+    <svg {...svgProps} viewBox="0 0 420 260" className="hidden w-full sm:block" aria-label={OFFLINE_LABEL}>
+      <rect x="8" y="30" width="404" height="194" pathLength={1} strokeDasharray="9 6" className="ink-boundary" />
+
+      <rect x="30" y="72" width="146" height="56" pathLength={1} className="ink" />
+      <rect x="30" y="156" width="146" height="40" pathLength={1} className="ink" />
+      <rect x="254" y="96" width="130" height="76" pathLength={1} className="ink" />
+
+      <polyline points="176,100 215,100 215,124 254,124" pathLength={1} className="ink" />
+      <polyline points="176,176 215,176 215,146 254,146" pathLength={1} className="ink" />
+
+      <g fill="currentColor" stroke="none" className="font-mono" fontSize="13">
+        <text x="40" y="105">Admin dashboard</text>
+        <text x="40" y="181">PostgreSQL</text>
+        <text x="319" y="130" textAnchor="middle">
+          GPT4All
+        </text>
+        <text x="319" y="150" textAnchor="middle" opacity="0.8">
+          fully offline
+        </text>
+        <text x="8" y="20" opacity="0.8">
+          Zero cloud data leakage
+        </text>
+      </g>
+    </svg>
+  );
+}
+
+function TallOffline() {
+  return (
+    <svg {...svgProps} viewBox="0 0 300 330" className="w-full sm:hidden" aria-label={OFFLINE_LABEL}>
+      <rect x="6" y="28" width="288" height="294" pathLength={1} strokeDasharray="9 6" className="ink-boundary" />
+
+      <rect x="28" y="56" width="244" height="56" pathLength={1} className="ink" />
+      <rect x="28" y="148" width="244" height="56" pathLength={1} className="ink" />
+      <rect x="28" y="240" width="244" height="62" pathLength={1} className="ink" />
+
+      <line x1="150" y1="112" x2="150" y2="148" pathLength={1} className="ink" />
+      <line x1="150" y1="204" x2="150" y2="240" pathLength={1} className="ink" />
+
+      <g fill="currentColor" stroke="none" className="font-mono" fontSize="14">
+        <text x="150" y="90" textAnchor="middle">
+          Admin dashboard
+        </text>
+        <text x="150" y="182" textAnchor="middle">
+          PostgreSQL
+        </text>
+        <text x="150" y="272" textAnchor="middle">
+          GPT4All
+        </text>
+        <text x="150" y="292" textAnchor="middle" opacity="0.8">
+          fully offline
+        </text>
+        <text x="6" y="18" opacity="0.8">
+          Zero cloud data leakage
+        </text>
+      </g>
+    </svg>
+  );
+}
+
 export function OfflineBoundary() {
   const scope = useDrawing<HTMLElement>(drawOnEnter);
 
   return (
     <figure ref={scope} className="m-0">
-      <svg
-        {...svgProps}
-        viewBox="0 0 420 260"
-        className="w-full"
-        aria-label="Drawing: a dashboard, a GPT4All model and a PostgreSQL database inside one boundary marked fully offline. Nothing is drawn leaving it."
-      >
-        <rect x="8" y="30" width="404" height="194" pathLength={1} strokeDasharray="9 6" className="ink-boundary" />
-
-        <rect x="30" y="72" width="146" height="56" pathLength={1} className="ink" />
-        <rect x="30" y="156" width="146" height="40" pathLength={1} className="ink" />
-        <rect x="254" y="96" width="130" height="76" pathLength={1} className="ink" />
-
-        <polyline points="176,100 215,100 215,124 254,124" pathLength={1} className="ink" />
-        <polyline points="176,176 215,176 215,146 254,146" pathLength={1} className="ink" />
-
-        <g fill="currentColor" stroke="none" className="font-mono" fontSize="13">
-          <text x="40" y="105">Admin dashboard</text>
-          <text x="40" y="181">PostgreSQL</text>
-          <text x="319" y="130" textAnchor="middle">
-            GPT4All
-          </text>
-          <text x="319" y="150" textAnchor="middle" opacity="0.8">
-            fully offline
-          </text>
-          <text x="8" y="20" opacity="0.8">
-            Zero cloud data leakage
-          </text>
-        </g>
-      </svg>
+      <WideOffline />
+      <TallOffline />
       <figcaption className="note mt-3">
         Plain-language questions become dynamic database queries and visual reports, with the model running fully
         offline.
@@ -279,43 +238,85 @@ export function OfflineBoundary() {
   );
 }
 
-export function DisplayChain() {
+const CONTRACT_LABEL =
+  "Drawing: a React frontend and a NestJS backend, each joined to one shared TypeScript models package drawn between them.";
+
+function WideContract() {
+  return (
+    <svg {...svgProps} viewBox="0 0 440 280" className="hidden w-full sm:block" aria-label={CONTRACT_LABEL}>
+      <rect x="8" y="24" width="160" height="78" pathLength={1} className="ink" />
+      <rect x="272" y="24" width="160" height="78" pathLength={1} className="ink" />
+      <rect x="120" y="186" width="200" height="72" pathLength={1} className="ink" />
+
+      <polyline points="88,102 88,222 120,222" pathLength={1} className="ink" />
+      <polyline points="352,102 352,222 320,222" pathLength={1} className="ink" />
+
+      <g fill="currentColor" stroke="none" className="font-mono" fontSize="14">
+        <text x="88" y="58" textAnchor="middle">
+          React frontend
+        </text>
+        <text x="88" y="80" textAnchor="middle" opacity="0.8">
+          Triple A portal
+        </text>
+        <text x="352" y="58" textAnchor="middle">
+          NestJS backend
+        </text>
+        <text x="352" y="80" textAnchor="middle" opacity="0.8">
+          event driven
+        </text>
+        <text x="220" y="220" textAnchor="middle">
+          Shared models package
+        </text>
+        <text x="220" y="242" textAnchor="middle" opacity="0.8">
+          TypeScript
+        </text>
+      </g>
+    </svg>
+  );
+}
+
+function TallContract() {
+  return (
+    <svg {...svgProps} viewBox="0 0 300 320" className="w-full sm:hidden" aria-label={CONTRACT_LABEL}>
+      <rect x="6" y="8" width="288" height="72" pathLength={1} className="ink" />
+      <rect x="6" y="120" width="288" height="72" pathLength={1} className="ink" />
+      <rect x="6" y="232" width="288" height="80" pathLength={1} className="ink" />
+
+      <line x1="150" y1="80" x2="150" y2="120" pathLength={1} className="ink" />
+      <line x1="150" y1="192" x2="150" y2="232" pathLength={1} className="ink" />
+
+      <g fill="currentColor" stroke="none" className="font-mono" fontSize="14">
+        <text x="150" y="38" textAnchor="middle">
+          React frontend
+        </text>
+        <text x="150" y="60" textAnchor="middle" opacity="0.8">
+          Triple A portal
+        </text>
+        <text x="150" y="150" textAnchor="middle">
+          NestJS backend
+        </text>
+        <text x="150" y="172" textAnchor="middle" opacity="0.8">
+          event driven
+        </text>
+        <text x="150" y="268" textAnchor="middle">
+          Shared models package
+        </text>
+        <text x="150" y="290" textAnchor="middle" opacity="0.8">
+          TypeScript
+        </text>
+      </g>
+    </svg>
+  );
+}
+
+export function SharedContract() {
   const scope = useDrawing<HTMLElement>(drawOnEnter);
 
   return (
     <figure ref={scope} className="m-0">
-      <svg
-        {...svgProps}
-        viewBox="0 0 420 180"
-        className="w-full"
-        aria-label="Drawing: an Apple Silicon Mac joined over HDMI to an external display, with colour range, gamma and refresh rate called out."
-      >
-        <rect x="8" y="48" width="108" height="68" pathLength={1} className="ink" />
-        <line x1="8" y1="106" x2="116" y2="106" pathLength={1} className="ink" />
-        <line x1="116" y1="82" x2="250" y2="82" pathLength={1} className="ink" />
-        <rect x="250" y="30" width="162" height="104" pathLength={1} className="ink" />
-        <line x1="250" y1="48" x2="412" y2="48" pathLength={1} className="ink" />
-
-        <g fill="currentColor" stroke="none" className="font-mono" fontSize="13">
-          <text x="8" y="140">Apple Silicon Mac</text>
-          <text x="183" y="74" textAnchor="middle" opacity="0.8">
-            HDMI
-          </text>
-          <text x="250" y="158">External display</text>
-        </g>
-      </svg>
-      <dl className="note mt-4 grid gap-2 sm:grid-cols-3">
-        {[
-          ["Colour range", "limited YCbCr to full"],
-          ["Gamma", "corrected from 1.961 TV"],
-          ["Refresh rate", "unlocked from 60 Hz"],
-        ].map(([term, detail]) => (
-          <div key={term} className="border-t border-edge pt-2">
-            <dt className="text-fg">{term}</dt>
-            <dd>{detail}</dd>
-          </div>
-        ))}
-      </dl>
+      <WideContract />
+      <TallContract />
+      <figcaption className="note mt-3">Both sides compile against the same types.</figcaption>
     </figure>
   );
 }

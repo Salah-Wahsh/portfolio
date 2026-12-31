@@ -18,8 +18,10 @@ export const buildCommands = (actions: {
 }): Command[] => [
   { id: "role-fit", label: "Open the role-fit and mission brief", group: "Actions", hint: "Drawer", run: actions.openRoleFit },
   { id: "security", label: "Inspect security posture", group: "Actions", hint: "Drawer", run: actions.openSecurity },
-  { id: "go-reports", label: "Go to field reports", group: "Navigate", run: () => actions.goTo("field-reports") },
-  { id: "go-homelab", label: "Go to the home lab topology", group: "Navigate", run: () => actions.goTo("infrastructure") },
+  { id: "go-work", label: "Go to the work", group: "Navigate", run: () => actions.goTo("work") },
+  { id: "go-teaching", label: "Go to teaching", group: "Navigate", run: () => actions.goTo("teaching") },
+  { id: "go-open-source", label: "Go to the open-source tools", group: "Navigate", run: () => actions.goTo("open-source") },
+  { id: "go-homelab", label: "Go to the home lab", group: "Navigate", run: () => actions.goTo("home-lab") },
   { id: "go-experience", label: "Go to the experience timeline", group: "Navigate", run: () => actions.goTo("experience") },
   { id: "go-credentials", label: "Go to credentials", group: "Navigate", run: () => actions.goTo("credentials") },
   ...cvs.map((cv) => ({

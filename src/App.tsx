@@ -1,16 +1,17 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Hero } from "./components/Hero";
 import { Section } from "./components/Section";
-import { FieldReports } from "./components/FieldReports";
+import { Work } from "./components/Work";
+import { Teaching } from "./components/Teaching";
+import { OpenSource } from "./components/OpenSource";
 import { Topology } from "./components/Topology";
 import { Timeline } from "./components/Timeline";
 import { Credentials } from "./components/Credentials";
 import { CommandPalette } from "./components/CommandPalette";
-import { MemorySquares } from "./components/Drawings";
 import { buildCommands } from "./lib/commands";
 import { RoleFitDrawer } from "./components/RoleFitDrawer";
 import { SecurityDrawer } from "./components/SecurityDrawer";
-import { credentials, fieldReports, homelab, profile, skills, timeline } from "./facts";
+import { credentials, homelab, openSource, profile, skills, teaching, timeline, work } from "./facts";
 
 type Overlay = "palette" | "role-fit" | "security" | null;
 
@@ -43,36 +44,49 @@ export default function App() {
   return (
     <div className="mx-auto flex max-w-sheet flex-col gap-3 p-3 sm:gap-4 sm:p-5">
       <a
-        href="#field-reports"
+        href="#work"
         className="sheet-white sr-only focus:not-sr-only focus:absolute focus:left-5 focus:top-5 focus:z-10 focus:border focus:border-edge focus:px-3 focus:py-2 focus:font-mono focus:text-xs"
       >
-        Skip to the field reports
+        Skip to the work
       </a>
 
       <Hero onOpenPalette={() => setOverlay("palette")} onOpenRoleFit={() => setOverlay("role-fit")} />
 
-      <section aria-labelledby="memory-title" className="sheet-blue border border-edge px-4 py-6 sm:px-6 sm:py-8">
-        <h2 id="memory-title" className="sr-only">
-          Detail drawing: import memory before and after streaming
-        </h2>
-        <MemorySquares />
-      </section>
-
       <main className="flex flex-col gap-3 sm:gap-4">
         <Section
-          id="field-reports"
-          title="Field reports"
+          id="work"
+          title="Work"
           tone="blue"
-          figure={`${fieldReports.length} sheets`}
-          lede="Four pieces of work, each written as the state before and the state after. Where there is no measured starting point, the row shows what was delivered."
+          figure={`${work.length} places`}
+          lede="Where I have shipped software for other people, and what I did there."
         >
-          <FieldReports />
+          <Work />
         </Section>
 
         <Section
-          id="infrastructure"
-          title="Self-hosted infrastructure"
+          id="teaching"
+          title="Teaching"
+          tone="white"
+          figure={`${teaching.labs.length} published labs`}
+          lede="I teach security the way I wish it had been taught to me: in a browser, against something that actually breaks."
+        >
+          <Teaching />
+        </Section>
+
+        <Section
+          id="open-source"
+          title="Open source"
           tone="blue"
+          figure={`${openSource.length} tools`}
+          lede="Each of these started as something broken on my own desk with no fix I could find, so I wrote one and put it out for free. Washed-out HDMI colour, headphones stuck at full volume, iPhone transfers that die halfway. Try the illustrations."
+        >
+          <OpenSource />
+        </Section>
+
+        <Section
+          id="home-lab"
+          title="Home lab"
+          tone="white"
           figure={`${homelab.containerCount} containers`}
           lede="A Docker stack on one Linux host. Select a service to read what it does, or open the text equivalent of the drawing."
         >
@@ -84,7 +98,7 @@ export default function App() {
           title="Experience"
           tone="white"
           figure={`${timeline.length} roles`}
-          lede="Roles in order, with the specific work behind each one rather than a duties list."
+          lede="The short record, in order."
         >
           <Timeline />
         </Section>
@@ -92,7 +106,7 @@ export default function App() {
         <Section
           id="credentials"
           title="Credentials"
-          tone="white"
+          tone="blue"
           figure={`${credentials.length} entries`}
           lede="Degree, contest, certifications and the leadership record, as issued."
         >

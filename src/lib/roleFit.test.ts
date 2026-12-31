@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { MAX_JOB_CHARS, groupMatches, matchJobDescription } from "./roleFit";
-import { evidence, fieldReports, rolePresets } from "../facts";
+import { evidence, rolePresets, work } from "../facts";
 
 const terms = (text: string) => matchJobDescription(text).matched.map((match) => match.term);
 const gaps = (text: string) => matchJobDescription(text).unmatched.map((item) => item.term);
@@ -111,13 +111,13 @@ describe("profile facts integrity", () => {
     }
   });
 
-  it("names a source for every field report row and omits an empty before", () => {
+  it("names a source for every work row and omits an empty before", () => {
     const ids = new Set(evidence.map((item) => item.id));
-    for (const report of fieldReports) {
-      for (const transition of report.transitions) {
-        expect(ids.has(transition.evidenceId), `${report.id}/${transition.label}`).toBe(true);
-        expect(transition.before === undefined || transition.before.trim().length > 0).toBe(true);
-        if (transition.metric) expect(transition.before, `${transition.label} charts without a before`).toBeTruthy();
+    for (const entry of work) {
+      for (const point of entry.points) {
+        expect(ids.has(point.evidenceId), `${entry.id}/${point.label}`).toBe(true);
+        expect(point.before === undefined || point.before.trim().length > 0).toBe(true);
+        if (point.metric) expect(point.before, `${point.label} charts without a before`).toBeTruthy();
       }
     }
   });
@@ -127,7 +127,7 @@ describe("profile facts integrity", () => {
       [
         "typescript javascript python rust swift php c++ sql react next.js tailwind accessibility",
         "react native android arabic fastapi nestjs node.js postgres rest event-driven",
-        "data pipeline bigquery performance google cloud aws docker ci/cd linux tls self-hosted",
+        "bigquery performance google cloud aws docker ci/cd linux tls self-hosted usb",
         "oauth rbac owasp penetration testing gitleaks soc active directory jest llm machine learning",
         "mentor agile algorithm bachelor blockchain",
       ].join(" "),

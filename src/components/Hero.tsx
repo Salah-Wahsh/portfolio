@@ -71,7 +71,7 @@ export function Hero({ onOpenPalette, onOpenRoleFit }: Props) {
         </div>
 
         <div className="flex flex-col border-t border-edge px-4 py-8 sm:px-6 lg:border-l lg:border-t-0 lg:py-10">
-          <p className="field">Sheet 1: the noon workforce product</p>
+          <p className="field">The noon workforce product</p>
           <div className="mt-5 flex flex-1 items-center justify-center">
             <SystemDrawing />
           </div>
